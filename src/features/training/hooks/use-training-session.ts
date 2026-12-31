@@ -42,6 +42,8 @@ export interface TrainingConfig {
   bpm: number;
   songId: string | null;
   phraseId: string | null;
+  /** Journey quest this session counts towards, if it was started from the journey. */
+  quest?: { id: string; minAttempts: number } | null;
 }
 
 export interface SessionResult {
@@ -49,6 +51,7 @@ export interface SessionResult {
   phraseCount: number;
   levelBefore: Level;
   levelAfter: Level;
+  questCompleted: boolean;
 }
 
 interface PendingTurn {
@@ -58,6 +61,8 @@ interface PendingTurn {
 
 export function useTrainingSession(config: TrainingConfig) {
   const { phrases, mode, level, bpm } = config;
+  const questId = config.quest?.id ?? null;
+  const questMinAttempts = config.quest?.minAttempts ?? 0;
   const store = useDataStore();
   const tts = useTts();
   const latencyMs = useSettingsStore((s) => s.latencyMs);
@@ -109,11 +114,23 @@ export function useTrainingSession(config: TrainingConfig) {
     let after: Level = level;
     let pct: number | null = null;
     let phraseCount = 0;
+    let questCompleted = false;
     try {
       const attempts = await store.attempts.listBySession(sessionId);
       pct = sessionPercent(attempts);
       phraseCount = new Set(attempts.map((a) => a.phraseId)).size;
       await store.sessions.update(sessionId, { endedAt: Date.now(), scorePct: pct });
+
+      if (questId !== null && attempts.length >= questMinAttempts) {
+        await store.quests.save({
+          questId,
+          completedAt: Date.now(),
+          sessionId,
+          attempts: attempts.length,
+          scorePct: pct,
+        });
+        questCompleted = true;
+      }
 
       const allAttempts = await store.attempts.listAll();
       const profile = await store.profile.get();
@@ -125,7 +142,10 @@ export function useTrainingSession(config: TrainingConfig) {
           counts.set(a.sessionId, (counts.get(a.sessionId) ?? 0) + 1);
         }
         const finished = (await store.sessions.list()).filter((s) => s.endedAt !== null);
-        const decision = decideLevel(profile.level, sessionsForLeveling(finished, counts));
+        const decision = decideLevel(
+          profile.level,
+          sessionsForLeveling(finished, counts),
+        );
         if (decision.change) {
           after = decision.level;
           await store.profile.update({ level: after });
@@ -140,13 +160,21 @@ export function useTrainingSession(config: TrainingConfig) {
         }
       }
 
-      await store.board.replaceAll(deriveBoardItems(allAttempts, await store.board.list()));
+      await store.board.replaceAll(
+        deriveBoardItems(allAttempts, await store.board.list()),
+      );
     } catch {
       // Whatever was saved stays; the summary still opens so the session never hangs.
     }
 
-    setResult({ pct, phraseCount, levelBefore: before, levelAfter: after });
-  }, [store, level]);
+    setResult({
+      pct,
+      phraseCount,
+      levelBefore: before,
+      levelAfter: after,
+      questCompleted,
+    });
+  }, [store, level, questId, questMinAttempts]);
 
   useEffect(() => {
     if (flow.status === "finished" && sessionIdRef.current) void finalize();
@@ -188,6 +216,7 @@ export function useTrainingSession(config: TrainingConfig) {
         level,
         songId: config.songId,
         phraseId: config.phraseId,
+        questId,
         mood: chosenMood,
         startedAt: startedAtRef.current,
         endedAt: null,
@@ -198,7 +227,7 @@ export function useTrainingSession(config: TrainingConfig) {
         syncedAt: null,
       });
     },
-    [store, mode, level, config.songId, config.phraseId, latencyMs],
+    [store, mode, level, config.songId, config.phraseId, questId, latencyMs],
   );
 
   const play = useCallback(async () => {

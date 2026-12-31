@@ -113,6 +113,22 @@ describe("dexie store", () => {
     expect(await store.community.listFeed("ilmu")).toEqual([]);
   });
 
+  it("keeps quest progress, replaces a repeated quest and wipes it on request", async () => {
+    const done = (scorePct: number) => ({
+      questId: "a-d1-q1",
+      completedAt: 1,
+      sessionId: "s1",
+      attempts: 4,
+      scorePct,
+    });
+    await store.quests.save(done(40));
+    await store.quests.save(done(90));
+
+    expect(await store.quests.list()).toEqual([done(90)]);
+    await store.clearAll();
+    expect(await store.quests.list()).toEqual([]);
+  });
+
   it("replaces the board and clears everything on request", async () => {
     await store.board.replaceAll([
       { phraseId: "x", bestAttemptId: null, pinned: false, sortOrder: 0 },

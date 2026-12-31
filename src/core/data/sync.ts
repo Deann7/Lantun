@@ -352,7 +352,10 @@ async function runSyncOnce(
 
   await step(report.errors, "reviews", async () => {
     const local = new Map((await store.attempts.listAll()).map((a) => [a.id, a]));
-    const since = [...local.values()].reduce((max, a) => Math.max(max, a.reviewedAt ?? 0), 0);
+    const since = [...local.values()].reduce(
+      (max, a) => Math.max(max, a.reviewedAt ?? 0),
+      0,
+    );
     const reviews = await gateway.fetchReviews(patientId, since > 0 ? since : null);
     for (const r of reviews) {
       const a = local.get(r.attemptId);

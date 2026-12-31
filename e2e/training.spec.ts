@@ -87,6 +87,59 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   });
 }
 
+test("shows the practice journey and lets a locked day be opened by hand", async ({
+  page,
+}) => {
+  await onboard(page);
+  await expect(page.getByRole("heading", { name: "Perjalanan latihan" })).toBeVisible();
+  await expect(page.getByText("0 dari 3 misi selesai")).toBeVisible();
+
+  await page.getByRole("button", { name: /^Hari 2, belum terbuka/ }).click();
+  await expect(page.getByText(/Hari ini belum terbuka/)).toBeVisible();
+  await page.getByRole("button", { name: "Buka hari ini" }).click();
+  await expect(page.getByRole("button", { name: /^Hari 2, siap dimulai/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Mulai latihan" })).toBeVisible();
+});
+
+test("a finished quest session is remembered on the journey", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName === "webkit",
+    "Playwright's WebKit build has no Web Audio or microphone",
+  );
+  await onboard(page);
+
+  await page.goto("/rhythm/a-halo?quest=a-d1-q1");
+  await page.getByRole("button", { name: "Tidak ada" }).click();
+  await page.getByRole("radio", { name: /^Baik/ }).click();
+  await page.getByRole("button", { name: "Mulai" }).click();
+
+  await page.getByRole("button", { name: "Dengarkan Kiki" }).click();
+  for (let step = 0; step < 2; step++) {
+    await page.getByRole("button", { name: "Dengarkan Kiki" }).click();
+    await page.getByRole("button", { name: "Giliran saya" }).click();
+    await tapThrough(page, 2);
+  }
+  for (let step = 0; step < 2; step++) {
+    await page.getByRole("button", { name: "Giliran saya" }).click();
+    await tapThrough(page, 2);
+    await expect(
+      page.getByRole("heading", { name: "Bagaimana ucapan tadi?" }),
+    ).toBeVisible({
+      timeout: 15_000,
+    });
+    await page.getByRole("button", { name: "Jelas", exact: true }).click();
+  }
+
+  await expect(page.getByText("Misi selesai. Hasilnya sudah tersimpan.")).toBeVisible();
+  await page.getByRole("link", { name: "Ke beranda" }).click();
+  await expect(page).toHaveURL(/\/home$/);
+  await page.reload();
+  await expect(page.getByText("1 dari 3 misi selesai")).toBeVisible();
+});
+
 test("explains when sound cannot be played instead of failing silently", async ({
   page,
   browserName,

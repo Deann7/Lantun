@@ -1,0 +1,631 @@
+{
+  "id": "program-contoh-v0",
+  "status": "illustrative",
+  "note": "Konfigurasi contoh untuk pengembangan. Belum divalidasi terapis.",
+  "tracks": [
+    {
+      "level": "A",
+      "days": [
+        {
+          "day": 1,
+          "title": "Latihan dasar",
+          "focus": "Pemanasan dengan frasa pendek",
+          "quests": [
+            {
+              "id": "a-d1-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Halo\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "a-halo",
+              "songId": null,
+              "referenceText": "Halo",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "a-d1-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Selamat\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "a-selamat",
+              "songId": null,
+              "referenceText": "Selamat",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "a-d1-q3",
+              "kind": "song",
+              "title": "Lagu \"Lagu Pagi\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "lagu-pagi",
+              "referenceText": "Halo / Selamat / Minum / Makan",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Kosakata tambahan",
+          "focus": "Menambah frasa yang sering dipakai",
+          "quests": [
+            {
+              "id": "a-d2-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Minum\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "a-minum",
+              "songId": null,
+              "referenceText": "Minum",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "a-d2-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Makan\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "a-makan",
+              "songId": null,
+              "referenceText": "Makan",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "a-d2-q3",
+              "kind": "song",
+              "title": "Lagu \"Ibu dan Bapak\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "ibu-dan-bapak",
+              "referenceText": "Ibu / Bapak / Senang / Pulang",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Frasa lanjutan",
+          "focus": "Frasa yang lebih beragam",
+          "quests": [
+            {
+              "id": "a-d3-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Tolong\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "a-tolong",
+              "songId": null,
+              "referenceText": "Tolong",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "a-d3-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Lapar\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "a-lapar",
+              "songId": null,
+              "referenceText": "Lapar",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "a-d3-q3",
+              "kind": "song",
+              "title": "Lagu \"Tolong Kecil\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "tolong-kecil",
+              "referenceText": "Tolong / Minum / Lapar / Makan",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "title": "Menggabungkan",
+          "focus": "Menggabungkan latihan sebelumnya",
+          "quests": [
+            {
+              "id": "a-d4-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Sakit\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "a-sakit",
+              "songId": null,
+              "referenceText": "Sakit",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "a-d4-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Capek\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "a-capek",
+              "songId": null,
+              "referenceText": "Capek",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "a-d4-q3",
+              "kind": "song",
+              "title": "Lagu \"Santai Sore\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "santai-sore",
+              "referenceText": "Capek / Senang / Pulang / Halo",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "title": "Mengulang",
+          "focus": "Mengulang latihan yang sudah dikenal",
+          "quests": [
+            {
+              "id": "a-d5-q1",
+              "kind": "song",
+              "title": "Ulang lagu \"Lagu Pagi\"",
+              "description": "Mengulang lagu yang sudah dikenal.",
+              "competency": "Pengulangan",
+              "phraseId": null,
+              "songId": "lagu-pagi",
+              "referenceText": "Halo / Selamat / Minum / Makan",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            },
+            {
+              "id": "a-d5-q2",
+              "kind": "song",
+              "title": "Ulang lagu \"Ibu dan Bapak\"",
+              "description": "Mengulang lagu yang sudah dikenal.",
+              "competency": "Pengulangan",
+              "phraseId": null,
+              "songId": "ibu-dan-bapak",
+              "referenceText": "Ibu / Bapak / Senang / Pulang",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "B",
+      "days": [
+        {
+          "day": 1,
+          "title": "Latihan dasar",
+          "focus": "Pemanasan dengan frasa pendek",
+          "quests": [
+            {
+              "id": "b-d1-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Mau minum\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "b-mau-minum",
+              "songId": null,
+              "referenceText": "Mau minum",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "b-d1-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Mau makan\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "b-mau-makan",
+              "songId": null,
+              "referenceText": "Mau makan",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "b-d1-q3",
+              "kind": "song",
+              "title": "Lagu \"Selamat Pagi Dunia\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "selamat-pagi-dunia",
+              "referenceText": "Selamat pagi / Saya senang / Mau minum / Terima kasih",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Kosakata tambahan",
+          "focus": "Menambah frasa yang sering dipakai",
+          "quests": [
+            {
+              "id": "b-d2-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Saya lapar\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "b-saya-lapar",
+              "songId": null,
+              "referenceText": "Saya lapar",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "b-d2-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Saya capek\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "b-saya-capek",
+              "songId": null,
+              "referenceText": "Saya capek",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "b-d2-q3",
+              "kind": "song",
+              "title": "Lagu \"Dapur Dangdut\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "dapur-dangdut",
+              "referenceText": "Saya lapar / Mau makan / Sudah makan / Terima kasih",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Frasa lanjutan",
+          "focus": "Frasa yang lebih beragam",
+          "quests": [
+            {
+              "id": "b-d3-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Tolong saya\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "b-tolong-saya",
+              "songId": null,
+              "referenceText": "Tolong saya",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "b-d3-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Sudah makan\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "b-sudah-makan",
+              "songId": null,
+              "referenceText": "Sudah makan",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "b-d3-q3",
+              "kind": "song",
+              "title": "Lagu \"Keroncong Malam\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "keroncong-malam",
+              "referenceText": "Selamat malam / Ibu datang / Saya capek / Ayo pulang",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "title": "Menggabungkan",
+          "focus": "Menggabungkan latihan sebelumnya",
+          "quests": [
+            {
+              "id": "b-d4-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Selamat pagi\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "b-selamat-pagi",
+              "songId": null,
+              "referenceText": "Selamat pagi",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "b-d4-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Selamat malam\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "b-selamat-malam",
+              "songId": null,
+              "referenceText": "Selamat malam",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "b-d4-q3",
+              "kind": "song",
+              "title": "Lagu \"Campursari Sore\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "campursari-sore",
+              "referenceText": "Ayo pulang / Tolong saya / Terima kasih / Saya senang",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "title": "Mengulang",
+          "focus": "Mengulang latihan yang sudah dikenal",
+          "quests": [
+            {
+              "id": "b-d5-q1",
+              "kind": "song",
+              "title": "Ulang lagu \"Selamat Pagi Dunia\"",
+              "description": "Mengulang lagu yang sudah dikenal.",
+              "competency": "Pengulangan",
+              "phraseId": null,
+              "songId": "selamat-pagi-dunia",
+              "referenceText": "Selamat pagi / Saya senang / Mau minum / Terima kasih",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            },
+            {
+              "id": "b-d5-q2",
+              "kind": "song",
+              "title": "Ulang lagu \"Dapur Dangdut\"",
+              "description": "Mengulang lagu yang sudah dikenal.",
+              "competency": "Pengulangan",
+              "phraseId": null,
+              "songId": "dapur-dangdut",
+              "referenceText": "Saya lapar / Mau makan / Sudah makan / Terima kasih",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "C",
+      "days": [
+        {
+          "day": 1,
+          "title": "Latihan dasar",
+          "focus": "Pemanasan dengan frasa pendek",
+          "quests": [
+            {
+              "id": "c-d1-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Saya mau minum air\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "c-saya-mau-minum-air",
+              "songId": null,
+              "referenceText": "Saya mau minum air",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "c-d1-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Tolong ambilkan air\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "c-tolong-ambilkan-air",
+              "songId": null,
+              "referenceText": "Tolong ambilkan air",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "c-d1-q3",
+              "kind": "song",
+              "title": "Lagu \"Segelas Air\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "segelas-air",
+              "referenceText": "Saya mau minum air / Tolong ambilkan air / Terima kasih banyak / Hari ini cerah",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Kosakata tambahan",
+          "focus": "Menambah frasa yang sering dipakai",
+          "quests": [
+            {
+              "id": "c-d2-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Saya sudah makan\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "c-saya-sudah-makan",
+              "songId": null,
+              "referenceText": "Saya sudah makan",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "c-d2-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Saya ingin istirahat\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "c-saya-ingin-istirahat",
+              "songId": null,
+              "referenceText": "Saya ingin istirahat",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "c-d2-q3",
+              "kind": "song",
+              "title": "Lagu \"Sayang Keluarga\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "sayang-keluarga",
+              "referenceText": "Saya sayang keluarga / Selamat pagi Ibu / Saya sudah makan / Terima kasih banyak",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Frasa lanjutan",
+          "focus": "Frasa yang lebih beragam",
+          "quests": [
+            {
+              "id": "c-d3-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Saya mau ke kamar mandi\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "c-saya-ke-kamar-mandi",
+              "songId": null,
+              "referenceText": "Saya mau ke kamar mandi",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "c-d3-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Tolong panggilkan dokter\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "c-tolong-panggilkan-dokter",
+              "songId": null,
+              "referenceText": "Tolong panggilkan dokter",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "c-d3-q3",
+              "kind": "song",
+              "title": "Lagu \"Ayo Jalan\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "ayo-jalan",
+              "referenceText": "Ayo kita jalan / Hari ini cerah / Saya ingin istirahat / Selamat pagi Ibu",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "title": "Menggabungkan",
+          "focus": "Menggabungkan latihan sebelumnya",
+          "quests": [
+            {
+              "id": "c-d4-q1",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Kepala saya pusing\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "c-kepala-saya-pusing",
+              "songId": null,
+              "referenceText": "Kepala saya pusing",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "c-d4-q2",
+              "kind": "rhythm",
+              "title": "Ucapkan \"Terima kasih banyak\"",
+              "description": "Dengarkan, ucapkan bersama, lalu ucapkan sendiri dengan irama.",
+              "competency": "Irama bicara",
+              "phraseId": "c-terima-kasih-banyak",
+              "songId": null,
+              "referenceText": "Terima kasih banyak",
+              "estimatedMinutes": 3,
+              "minAttempts": 4
+            },
+            {
+              "id": "c-d4-q3",
+              "kind": "song",
+              "title": "Lagu \"Minta Tolong\"",
+              "description": "Bernyanyi bersama Kiki dengan ketukan tangan.",
+              "competency": "Intonasi melodis",
+              "phraseId": null,
+              "songId": "minta-tolong",
+              "referenceText": "Tolong panggilkan dokter / Saya mau ke kamar mandi / Kepala saya pusing / Tolong ambilkan air",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "title": "Mengulang",
+          "focus": "Mengulang latihan yang sudah dikenal",
+          "quests": [
+            {
+              "id": "c-d5-q1",
+              "kind": "song",
+              "title": "Ulang lagu \"Segelas Air\"",
+              "description": "Mengulang lagu yang sudah dikenal.",
+              "competency": "Pengulangan",
+              "phraseId": null,
+              "songId": "segelas-air",
+              "referenceText": "Saya mau minum air / Tolong ambilkan air / Terima kasih banyak / Hari ini cerah",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            },
+            {
+              "id": "c-d5-q2",
+              "kind": "song",
+              "title": "Ulang lagu \"Sayang Keluarga\"",
+              "description": "Mengulang lagu yang sudah dikenal.",
+              "competency": "Pengulangan",
+              "phraseId": null,
+              "songId": "sayang-keluarga",
+              "referenceText": "Saya sayang keluarga / Selamat pagi Ibu / Saya sudah makan / Terima kasih banyak",
+              "estimatedMinutes": 8,
+              "minAttempts": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

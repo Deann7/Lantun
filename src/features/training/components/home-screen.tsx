@@ -15,6 +15,7 @@ import { recommendSongs } from "@/core/domain";
 import { weekDose } from "@/features/progress/lib/stats";
 import { cn } from "@/lib/utils";
 
+import { JourneyCard } from "./journey-card";
 export function HomeScreen() {
   const t = useTranslations("home");
   const tl = useTranslations("level");
@@ -125,6 +126,11 @@ export function HomeScreen() {
             </div>
           </div>
         </section>
+
+        <JourneyCard
+          level={profile.level}
+          unlockedDay={profile.journeyUnlockedDay ?? 0}
+        />
 
         {showSongs && featured ? (
           <section

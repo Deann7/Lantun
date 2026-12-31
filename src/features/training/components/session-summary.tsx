@@ -78,6 +78,14 @@ export function SessionSummary({
               {levelLine}
             </p>
           ) : null}
+          {result.questCompleted ? (
+            <p
+              role="status"
+              className="rounded-2xl bg-secondary px-4 py-3 text-lg font-bold text-secondary-foreground"
+            >
+              {t("questDone")}
+            </p>
+          ) : null}
         </div>
       ) : null}
 

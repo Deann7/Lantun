@@ -67,7 +67,8 @@ export function useStoreQuery<T>(
     const run = () => {
       const seq = ++latest;
       queryRef.current(store).then(
-        (data) => active && seq === latest && setState({ data, loading: false, error: null }),
+        (data) =>
+          active && seq === latest && setState({ data, loading: false, error: null }),
         (error: unknown) =>
           active &&
           seq === latest &&

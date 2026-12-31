@@ -59,7 +59,10 @@ describe("closeStaleSessions", () => {
     const closed = await closeStaleSessions(store, 1000 + STALE_SESSION_MS);
 
     expect(closed).toBe(1);
-    expect(await store.sessions.get("s1")).toMatchObject({ endedAt: 2000, scorePct: 100 });
+    expect(await store.sessions.get("s1")).toMatchObject({
+      endedAt: 2000,
+      scorePct: 100,
+    });
   });
 
   it("leaves recent and already finished sessions alone", async () => {

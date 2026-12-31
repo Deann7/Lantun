@@ -16,6 +16,8 @@ export interface LocalProfile {
   remotePatientId: string | null;
   /** Plan (level and mode) as last agreed with the server; detects therapist changes. */
   syncedPlan: { level: Level; mode: TrainingMode } | null;
+  /** Highest journey day opened by hand (caregiver or therapist); 0 = none. */
+  journeyUnlockedDay?: number;
   updatedAt: number;
 }
 
@@ -25,6 +27,8 @@ export interface LocalSession {
   level: Level;
   songId: string | null;
   phraseId: string | null;
+  /** Journey quest this session belongs to; stays on the device until the server schema supports it. */
+  questId?: string | null;
   mood: Mood | null;
   startedAt: number;
   endedAt: number | null;

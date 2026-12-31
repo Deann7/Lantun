@@ -23,7 +23,10 @@ describe("saveAttempt", () => {
   });
 
   it("keeps the scores when the recording cannot be stored", async () => {
-    const add = vi.fn().mockRejectedValueOnce(new Error("quota")).mockResolvedValue(undefined);
+    const add = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("quota"))
+      .mockResolvedValue(undefined);
     expect(await saveAttempt(storeWith(add), attempt, recording)).toBe(
       "saved-without-recording",
     );

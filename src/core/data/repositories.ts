@@ -1,3 +1,5 @@
+import type { QuestProgress } from "@/core/domain";
+
 import type {
   CachedPost,
   CachedPostDetail,
@@ -9,6 +11,12 @@ import type {
   LocalRecording,
   LocalSession,
 } from "./types";
+
+/** Finished journey quests. Saving a quest again replaces its earlier completion. */
+export interface QuestProgressRepository {
+  list(): Promise<QuestProgress[]>;
+  save(progress: QuestProgress): Promise<void>;
+}
 
 export interface ProfileRepository {
   get(): Promise<LocalProfile | null>;
@@ -67,6 +75,7 @@ export interface LantunStore {
   attempts: AttemptRepository;
   board: BoardRepository;
   levelHistory: LevelHistoryRepository;
+  quests: QuestProgressRepository;
   community: CommunityCacheRepository;
   /** Notifies after any write so views can refresh. Returns an unsubscribe function. */
   subscribe(listener: () => void): () => void;

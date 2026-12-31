@@ -77,6 +77,74 @@ export const kikiVoiceSchema = z.object({
   syllables: z.record(z.string(), z.object({ low: clipFile, high: clipFile })),
 });
 
+const questSchema = z
+  .object({
+    id: z.string().min(1),
+    kind: z.enum(["song", "rhythm"]),
+    title: z.string().min(1),
+    description: z.string(),
+    competency: z.string(),
+    phraseId: z.string().nullable(),
+    songId: z.string().nullable(),
+    referenceText: z.string(),
+    estimatedMinutes: z.number().int().positive(),
+    minAttempts: z.number().int().positive(),
+  })
+  .refine((q) => (q.kind === "song" ? !!q.songId : !!q.phraseId), {
+    message: "a song quest needs songId, a rhythm quest needs phraseId",
+  });
+
+export const programSchema = z.object({
+  id: z.string().min(1),
+  status: z.enum(["illustrative", "reviewed"]),
+  note: z.string(),
+  tracks: z.array(
+    z.object({
+      level: levelSchema,
+      days: z.array(
+        z.object({
+          day: z.number().int().positive(),
+          title: z.string().min(1),
+          focus: z.string(),
+          quests: z.array(questSchema).min(1),
+        }),
+      ),
+    }),
+  ),
+});
+export type ProgramData = z.output<typeof programSchema>;
+
+export function findProgramIssues(
+  program: ProgramData,
+  phrases: readonly Phrase[],
+  songs: readonly Song[],
+): string[] {
+  const issues: string[] = [];
+  const questIds = new Set<string>();
+  for (const track of program.tracks) {
+    track.days.forEach((day, index) => {
+      if (day.day !== index + 1)
+        issues.push(`track ${track.level}: day ${day.day} is out of order`);
+      for (const quest of day.quests) {
+        if (questIds.has(quest.id)) issues.push(`duplicate quest id ${quest.id}`);
+        questIds.add(quest.id);
+        const phrase = quest.phraseId
+          ? phrases.find((p) => p.id === quest.phraseId)
+          : null;
+        const song = quest.songId ? songs.find((s) => s.id === quest.songId) : null;
+        if (quest.phraseId && !phrase) issues.push(`quest ${quest.id}: unknown phrase`);
+        if (quest.songId && !song) issues.push(`quest ${quest.id}: unknown song`);
+        if ((phrase ?? song) && (phrase ?? song)?.level !== track.level) {
+          issues.push(
+            `quest ${quest.id}: content level differs from track ${track.level}`,
+          );
+        }
+      }
+    });
+  }
+  return issues;
+}
+
 export function findContentIssues(
   phrases: readonly Phrase[],
   songs: readonly Song[],

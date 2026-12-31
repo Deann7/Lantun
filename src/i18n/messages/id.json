@@ -245,6 +245,30 @@
     "toOnboarding": "Mulai kenalan",
     "beatLabel": "Ketukan {n}"
   },
+  "journey": {
+    "title": "Perjalanan latihan",
+    "note": "Urutan latihan ini masih contoh dan belum ditinjau terapis.",
+    "dayLabel": "Hari {day}",
+    "dayAria": "Hari {day}, {status}",
+    "status": {
+      "locked": "belum terbuka",
+      "available": "siap dimulai",
+      "in_progress": "sedang berjalan",
+      "completed": "selesai",
+      "review": "disarankan mengulang"
+    },
+    "progress": "{done} dari {total} misi selesai",
+    "minutes": "±{min} menit",
+    "questDone": "Selesai",
+    "questTodo": "Belum",
+    "start": "Mulai latihan",
+    "continue": "Lanjutkan latihan",
+    "allDone": "Semua misi hari ini sudah selesai. Terima kasih sudah berlatih!",
+    "programDone": "Program contoh sudah selesai. Anda boleh mengulang kapan saja.",
+    "lockedBody": "Hari ini belum terbuka. Selesaikan hari sebelumnya dulu, atau buka sekarang bila Anda atau terapis ingin lanjut.",
+    "unlock": "Buka hari ini",
+    "reviewHint": "Hasil hari ini masih rendah. Boleh mengulang beberapa latihan agar lebih nyaman. Tidak wajib."
+  },
   "summary": {
     "title": "Terima kasih sudah berlatih",
     "effort": "Anda berlatih {count} frasa hari ini.",
@@ -255,6 +279,7 @@
     "levelSame": "Level tetap {level}.",
     "home": "Ke beranda",
     "again": "Latih lagi",
+    "questDone": "Misi selesai. Hasilnya sudah tersimpan.",
     "rest": "Istirahat dulu ya."
   },
   "board": {

@@ -9,6 +9,7 @@ export type {
   LantunStore,
   LevelHistoryRepository,
   ProfileRepository,
+  QuestProgressRepository,
   SessionRepository,
 } from "./repositories";
 export { createSupabaseGateway } from "./supabase-gateway";

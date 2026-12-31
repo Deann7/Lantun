@@ -179,7 +179,9 @@ export async function startTurn(
         cleanup();
         let recording: RecordingResult | null = null;
         try {
-          recording = recorder ? await withTimeout(recorder.stop(), STOP_TIMEOUT_MS) : null;
+          recording = recorder
+            ? await withTimeout(recorder.stop(), STOP_TIMEOUT_MS)
+            : null;
         } catch {
           recording = null;
           recorder?.cancel();

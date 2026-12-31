@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Kiki, type KikiPose } from "@/components/brand";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getPhrase, getSong } from "@/content";
+import { getPhrase, getQuest, getSong } from "@/content";
 import { clampBpm, LEVEL_CONFIG, type Phrase } from "@/core/domain";
 import { useProfile } from "@/features/onboarding";
 import { useSettingsStore } from "@/features/settings";
@@ -46,9 +46,11 @@ function Notice({
 export function TrainingScreen({
   songId,
   phraseId,
+  questId,
 }: {
   songId?: string;
   phraseId?: string;
+  questId?: string;
 }) {
   const t = useTranslations("training");
   const { profile, loading } = useProfile();
@@ -72,6 +74,12 @@ export function TrainingScreen({
   }
 
   const rhythm = !song;
+  // A quest only counts for the exercise it was written for.
+  const found = questId ? getQuest(questId) : undefined;
+  const quest =
+    found && (song ? found.songId === song.id : found.phraseId === single?.id)
+      ? { id: found.id, minAttempts: found.minAttempts }
+      : null;
   const config: TrainingConfig = {
     phrases,
     mode: rhythm ? "rhythm" : "karaoke",
@@ -81,13 +89,16 @@ export function TrainingScreen({
       : LEVEL_CONFIG[profile.level].defaultBpm,
     songId: song?.id ?? null,
     phraseId: single?.id ?? null,
+    quest,
   };
+
+  const baseHref = song ? `/train/${song.id}` : `/rhythm/${single?.id}`;
 
   return (
     <TrainingSession
-      key={`${profile.level}-${song?.id ?? single?.id}`}
+      key={`${profile.level}-${song?.id ?? single?.id}-${quest?.id ?? ""}`}
       config={config}
-      retryHref={song ? `/train/${song.id}` : `/rhythm/${single?.id}`}
+      retryHref={quest ? `${baseHref}?quest=${encodeURIComponent(quest.id)}` : baseHref}
     />
   );
 }

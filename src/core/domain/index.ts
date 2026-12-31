@@ -1,4 +1,5 @@
 export * from "./board";
+export * from "./journey";
 export * from "./leveling";
 export * from "./levels";
 export * from "./mit";

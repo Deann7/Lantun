@@ -245,6 +245,30 @@
     "toOnboarding": "Get started",
     "beatLabel": "Beat {n}"
   },
+  "journey": {
+    "title": "Practice journey",
+    "note": "This order of exercises is an example and has not been reviewed by a therapist.",
+    "dayLabel": "Day {day}",
+    "dayAria": "Day {day}, {status}",
+    "status": {
+      "locked": "not open yet",
+      "available": "ready to start",
+      "in_progress": "in progress",
+      "completed": "completed",
+      "review": "repeat suggested"
+    },
+    "progress": "{done} of {total} quests done",
+    "minutes": "about {min} min",
+    "questDone": "Done",
+    "questTodo": "Not yet",
+    "start": "Start practice",
+    "continue": "Continue practice",
+    "allDone": "All of today's quests are done. Thank you for practising!",
+    "programDone": "The example program is finished. You can repeat it any time.",
+    "lockedBody": "This day is not open yet. Finish the previous day first, or open it now if you or your therapist want to move on.",
+    "unlock": "Open this day",
+    "reviewHint": "Today's result was low. You may repeat a few exercises to feel more comfortable. This is optional."
+  },
   "summary": {
     "title": "Thank you for practising",
     "effort": "You practised {count} phrases today.",
@@ -255,6 +279,7 @@
     "levelSame": "Level stays at {level}.",
     "home": "Back to home",
     "again": "Practise again",
+    "questDone": "Quest complete. Your result is saved.",
     "rest": "Time to rest."
   },
   "board": {
