@@ -64,6 +64,8 @@
     "latencyCurrent": "Current delay: {ms} ms",
     "latencyReset": "Reset",
     "latencyError": "Audio could not be played.",
+    "voiceNotice": "About Kiki's voice",
+    "voiceNoticeBody": "Kiki's voice is made with synthetic (AI) speech technology, not a recording of a real person.",
     "data": "Data on this device",
     "dataHint": "Practice history and voice recordings are stored only on this device, unless you link a therapist.",
     "dataDelete": "Delete all practice data",

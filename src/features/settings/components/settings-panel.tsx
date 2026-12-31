@@ -134,6 +134,7 @@ export function SettingsPanel() {
 
       <GuideVolumeControl />
       <LatencyCalibration />
+      <Row title={t("voiceNotice")} hint={t("voiceNoticeBody")}>{null}</Row>
       <DataControls />
     </div>
   );

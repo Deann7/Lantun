@@ -1,4 +1,5 @@
-"""Generates Kiki's voice clips once, so the app plays audio files instead of calling a speech service.
+"""Generates Kiki's SUNG syllable clips (low/high) with edge-tts. Phrase and prompt clips are made
+by scripts/generate-azure-voice.py, which keeps this script's "clips" entries untouched.
 
 Usage:  python scripts/generate-kiki-voice.py [--force]
 
@@ -67,14 +68,8 @@ def clip_name(text: str) -> str:
 
 async def main(force: bool) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    clips: dict[str, str] = {}
-    for text in collect_texts():
-        name = clip_name(text)
-        target = OUT_DIR / name
-        if force or not target.exists():
-            await edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH).save(str(target))
-            print(f"generated {name}  {text}")
-        clips[text] = name
+    # Spoken phrase/prompt clips now come from scripts/generate-azure-voice.py; keep them as they are.
+    clips: dict[str, str] = json.loads(MANIFEST.read_text(encoding="utf8"))["clips"]
     syllables: dict[str, dict[str, str]] = {}
     for syllable in collect_syllables():
         syllables[syllable] = {}

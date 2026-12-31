@@ -64,6 +64,8 @@
     "latencyCurrent": "Jeda saat ini: {ms} ms",
     "latencyReset": "Setel ulang",
     "latencyError": "Audio belum bisa diputar.",
+    "voiceNotice": "Tentang suara Kiki",
+    "voiceNoticeBody": "Suara Kiki dibuat dengan teknologi suara sintetis (AI), bukan rekaman orang sungguhan.",
     "data": "Data di perangkat ini",
     "dataHint": "Riwayat latihan dan rekaman suara disimpan hanya di perangkat ini, kecuali Anda menautkan terapis.",
     "dataDelete": "Hapus semua data latihan",
