@@ -4,7 +4,9 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { Logo } from "@/components/brand";
+import { RestReminder } from "@/features/settings";
 
+import { NavGrid } from "./nav-collapse";
 import { PatientBottomNav } from "./patient-bottom-nav";
 import { SafetyButton } from "./safety";
 
@@ -40,12 +42,13 @@ export async function PatientShell({
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-7xl flex-1 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12 lg:px-8">
+      <NavGrid>
         <main className="mx-auto w-full max-w-2xl min-w-0 px-4 pt-2 pb-32 lg:col-start-2 lg:row-start-1 lg:max-w-none lg:px-0 lg:pb-16">
           {children}
         </main>
         <PatientBottomNav />
-      </div>
+      </NavGrid>
+      <RestReminder />
     </div>
   );
 }

@@ -13,6 +13,7 @@ import {
 
 const quest = (id: string, over: Partial<Quest> = {}): Quest => ({
   id,
+  day: 1,
   kind: "rhythm",
   title: id,
   description: "",

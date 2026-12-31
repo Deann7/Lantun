@@ -1,10 +1,13 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import type { PracticeSpeed } from "@/core/domain";
 import { defaultLocale, type Locale } from "@/i18n/config";
 
 export type ThemeMode = "light" | "dark";
 export type TapHand = "left" | "right";
+/** Minutes of active practice before a rest reminder; 0 turns reminders off. */
+export type ReminderMinutes = 0 | 5 | 10 | 15;
 
 export interface SettingsValues {
   theme: ThemeMode;
@@ -14,6 +17,8 @@ export interface SettingsValues {
   latencyMs: number;
   /** null means "use the level default". */
   guideVolume: number | null;
+  practiceSpeed: PracticeSpeed;
+  reminderMinutes: ReminderMinutes;
 }
 
 export interface SettingsState extends SettingsValues {
@@ -24,6 +29,8 @@ export interface SettingsState extends SettingsValues {
   setTapHand: (tapHand: TapHand) => void;
   setLatencyMs: (latencyMs: number) => void;
   setGuideVolume: (guideVolume: number | null) => void;
+  setPracticeSpeed: (practiceSpeed: PracticeSpeed) => void;
+  setReminderMinutes: (reminderMinutes: ReminderMinutes) => void;
 }
 
 export const SETTINGS_STORAGE_KEY = "lantun-settings";
@@ -37,6 +44,8 @@ export const defaultSettings: SettingsValues = {
   tapHand: "left",
   latencyMs: 0,
   guideVolume: null,
+  practiceSpeed: 1,
+  reminderMinutes: 10,
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -50,6 +59,8 @@ export const useSettingsStore = create<SettingsState>()(
       setTapHand: (tapHand) => set({ tapHand }),
       setLatencyMs: (latencyMs) => set({ latencyMs }),
       setGuideVolume: (guideVolume) => set({ guideVolume }),
+      setPracticeSpeed: (practiceSpeed) => set({ practiceSpeed }),
+      setReminderMinutes: (reminderMinutes) => set({ reminderMinutes }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
@@ -58,13 +69,24 @@ export const useSettingsStore = create<SettingsState>()(
       ),
       // Rehydrated after mount by SettingsSync so server and client markup match.
       skipHydration: true,
-      partialize: ({ theme, largeText, locale, tapHand, latencyMs, guideVolume }) => ({
+      partialize: ({
         theme,
         largeText,
         locale,
         tapHand,
         latencyMs,
         guideVolume,
+        practiceSpeed,
+        reminderMinutes,
+      }) => ({
+        theme,
+        largeText,
+        locale,
+        tapHand,
+        latencyMs,
+        guideVolume,
+        practiceSpeed,
+        reminderMinutes,
       }),
       onRehydrateStorage: () => () => useSettingsStore.setState({ hydrated: true }),
     },

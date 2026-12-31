@@ -24,7 +24,51 @@ function json(data: unknown) {
   return { status: 200, contentType: "application/json", body: JSON.stringify(data) };
 }
 
+export const ARTICLE_SLUG = "cara-berlatih-di-rumah";
+const ARTICLE_ROW = {
+  id: "b0000000-0000-4000-8000-000000000001",
+  slug: ARTICLE_SLUG,
+  content_type: "panduan",
+  category_slug: "latihan-di-rumah",
+  title: "Cara berlatih di rumah",
+  summary: "Panduan singkat untuk pendamping.",
+  body: "Duduklah berdampingan dan beri waktu.\n\nPuji usaha, bukan hasilnya.\n\nBerhenti bila pasien lelah.",
+  cover_image_url: null,
+  cover_image_alt: null,
+  image_credit: null,
+  video_url: null,
+  video_provider: null,
+  transcript: null,
+  source_name: null,
+  source_url: null,
+  author_name: "Tim Lantun",
+  keywords: ["pendamping"],
+  clinical_review_status: "unreviewed",
+  published_at: "2026-01-02T00:00:00Z",
+};
+const TIPS_ROW = {
+  ...ARTICLE_ROW,
+  id: "b0000000-0000-4000-8000-000000000002",
+  slug: "memberi-waktu",
+  content_type: "tips",
+  category_slug: "tips-rehabilitasi",
+  title: "Memberi waktu untuk menjawab",
+  summary: "Sabar menunggu saat mencari kata.",
+  body: "Tunggu dengan tenang.",
+  keywords: ["sabar"],
+};
+const CATEGORIES = [
+  { slug: "latihan-di-rumah", label: "Latihan di Rumah" },
+  { slug: "tips-rehabilitasi", label: "Tips Rehabilitasi" },
+];
+
 export async function mockCommunity(page: Page) {
+  await page.route("**/rest/v1/community_content**", (route) =>
+    route.fulfill(json([ARTICLE_ROW, TIPS_ROW])),
+  );
+  await page.route("**/rest/v1/content_categories**", (route) =>
+    route.fulfill(json(CATEGORIES)),
+  );
   await page.route("**/rest/v1/community_feed**", (route) => {
     const url = new URL(route.request().url());
     if (url.searchParams.has("id")) return route.fulfill(json(FEED_ROW));

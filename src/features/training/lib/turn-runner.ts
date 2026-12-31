@@ -6,6 +6,7 @@ import {
   PitchTracker,
   type Recorder,
   type RecordingResult,
+  resolveClipUrl,
   unlockAudio,
 } from "@/core/audio";
 import type { PitchFrame, SyllablePlan } from "@/core/domain";
@@ -89,7 +90,7 @@ export async function startTurn(
   const clipUrls = plan.syllables.map((s) => {
     const clip = voice?.syllables[s.text.toLowerCase()];
     return clip && voice
-      ? `${voice.baseUrl}${s.pitch === "high" ? clip.high : clip.low}`
+      ? resolveClipUrl(voice.baseUrl, s.pitch === "high" ? clip.high : clip.low)
       : null;
   });
   const wanted = clipUrls.filter((url): url is string => url !== null);
@@ -108,7 +109,7 @@ export async function startTurn(
       recorder = null;
     }
     const stream = recorder instanceof MediaRecorderRecorder ? recorder.stream : null;
-    if (stream && mode === "karaoke") {
+    if (stream) {
       tracker = new PitchTracker(ctx);
       tracker.attach(stream);
     }

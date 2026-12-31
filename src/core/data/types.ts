@@ -1,4 +1,10 @@
-import type { AttemptRecord, Level, Mood, TrainingMode } from "@/core/domain";
+import type {
+  AcousticMetrics,
+  AttemptRecord,
+  Level,
+  Mood,
+  TrainingMode,
+} from "@/core/domain";
 
 export interface LocalProfile {
   id: "me";
@@ -18,6 +24,8 @@ export interface LocalProfile {
   syncedPlan: { level: Level; mode: TrainingMode } | null;
   /** Highest journey day opened by hand (caregiver or therapist); 0 = none. */
   journeyUnlockedDay?: number;
+  /** When the caregiver agreed to store recordings on the server; absent or null = no consent. */
+  recordingConsentAt?: number | null;
   updatedAt: number;
 }
 
@@ -27,8 +35,9 @@ export interface LocalSession {
   level: Level;
   songId: string | null;
   phraseId: string | null;
-  /** Journey quest this session belongs to; stays on the device until the server schema supports it. */
+  /** Journey quest this session belongs to, and the day it sits on. */
   questId?: string | null;
+  journeyDay?: number | null;
   mood: Mood | null;
   startedAt: number;
   endedAt: number | null;
@@ -43,6 +52,8 @@ export interface LocalAttempt extends AttemptRecord {
   therapistNote: string | null;
   reviewedAt: number | null;
   recordingPath: string | null;
+  /** Experimental acoustic measures; never a clinical score. */
+  acoustic?: AcousticMetrics | null;
   updatedAt: number;
   syncedInsertAt: number | null;
   syncedAt: number | null;
@@ -71,6 +82,15 @@ export interface LocalBoardItem {
   bestAttemptId: string | null;
   pinned: boolean;
   sortOrder: number;
+}
+
+export interface LocalFeedback {
+  id: string;
+  body: string;
+  attemptId: string | null;
+  questId: string | null;
+  recommendedQuestIds: string[];
+  createdAt: number;
 }
 
 export type CommunitySection = "cerita" | "ilmu";

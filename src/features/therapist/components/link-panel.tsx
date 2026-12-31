@@ -16,8 +16,18 @@ import { useSync } from "../hooks/use-sync";
 export function LinkPanel() {
   const t = useTranslations("terpantau");
   const { profile } = useProfile();
-  const { auth, running, report, syncNow, link, canSync } = useSync();
+  const {
+    auth,
+    running,
+    report,
+    syncNow,
+    link,
+    setConsent,
+    deleteServerRecordings,
+    canSync,
+  } = useSync();
   const [code, setCode] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [codeError, setCodeError] = useState(false);
   const [linkedCount, setLinkedCount] = useState<number | null>(null);
   const patientId = profile?.remotePatientId ?? null;
@@ -107,6 +117,22 @@ export function LinkPanel() {
           </p>
           <p className="text-sm text-muted-foreground">{t("consent")}</p>
 
+          <label className="flex min-h-14 items-start gap-3 rounded-2xl bg-muted p-4 text-base">
+            <input
+              type="checkbox"
+              className="mt-1 size-6 shrink-0"
+              checked={profile?.recordingConsentAt != null}
+              disabled={!profile}
+              onChange={(event) => void setConsent(event.target.checked)}
+            />
+            <span>
+              <span className="block font-bold">{t("recordingConsent")}</span>
+              <span className="block text-sm text-muted-foreground">
+                {t("recordingConsentHint")}
+              </span>
+            </span>
+          </label>
+
           {code ? (
             <div className="space-y-2 rounded-2xl bg-muted p-4 text-center" role="status">
               <p className="text-sm font-bold text-muted-foreground">{t("codeLabel")}</p>
@@ -172,6 +198,25 @@ export function LinkPanel() {
               <p className="font-bold text-destructive">{t("syncError")}</p>
             ) : null}
           </div>
+
+          {patientId ? (
+            <Button
+              variant="ghost"
+              size="xl"
+              className="w-full text-base"
+              disabled={deleting}
+              onClick={() => {
+                if (!window.confirm(t("deleteRecordingsConfirm"))) return;
+                setDeleting(true);
+                deleteServerRecordings()
+                  .then((count) => toast(t("deleteRecordingsDone", { count })))
+                  .catch(() => toast(t("deleteRecordingsError")))
+                  .finally(() => setDeleting(false));
+              }}
+            >
+              {t("deleteRecordings")}
+            </Button>
+          ) : null}
 
           <Button
             variant="ghost"

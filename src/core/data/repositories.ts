@@ -6,6 +6,7 @@ import type {
   CommunitySection,
   LocalAttempt,
   LocalBoardItem,
+  LocalFeedback,
   LocalLevelChange,
   LocalProfile,
   LocalRecording,
@@ -16,6 +17,13 @@ import type {
 export interface QuestProgressRepository {
   list(): Promise<QuestProgress[]>;
   save(progress: QuestProgress): Promise<void>;
+}
+
+/** Therapist feedback pulled from the server; read-only on this device. */
+export interface FeedbackRepository {
+  /** Newest first. */
+  list(): Promise<LocalFeedback[]>;
+  addMany(items: readonly LocalFeedback[]): Promise<void>;
 }
 
 export interface ProfileRepository {
@@ -76,6 +84,7 @@ export interface LantunStore {
   board: BoardRepository;
   levelHistory: LevelHistoryRepository;
   quests: QuestProgressRepository;
+  feedback: FeedbackRepository;
   community: CommunityCacheRepository;
   /** Notifies after any write so views can refresh. Returns an unsubscribe function. */
   subscribe(listener: () => void): () => void;

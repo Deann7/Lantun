@@ -32,7 +32,7 @@ describe("evaluatePatientTurn", () => {
         tapTimesMs: onBeat,
         contour: [],
       }),
-    ).toEqual({ rhythm: 2, intonation: null });
+    ).toEqual({ rhythm: 2, intonation: null, acoustic: null });
   });
 
   it("never scores intonation in rhythm mode", () => {
@@ -45,6 +45,24 @@ describe("evaluatePatientTurn", () => {
       tapTimesMs: [],
       contour: [{ tMs: 1000, hz: 200 }],
     });
-    expect(result).toEqual({ rhythm: 0, intonation: null });
+    expect(result).toEqual({ rhythm: 0, intonation: null, acoustic: null });
+  });
+
+  it("measures what the microphone heard in both modes", () => {
+    const contour = Array.from({ length: 160 }, (_, i) => {
+      const tMs = i * 30;
+      const loud = plan.syllables.some((s) => tMs >= s.startMs && tMs < s.startMs + 300);
+      return { tMs, hz: loud ? 220 : null, rms: loud ? 0.2 : 0.002 };
+    });
+    const result = evaluatePatientTurn({
+      plan,
+      mode: "rhythm",
+      level: "B",
+      latencyMs: 0,
+      tapTimesMs: onBeat,
+      contour,
+    });
+    expect(result.intonation).toBeNull();
+    expect(result.acoustic).toMatchObject({ onsets: 4, expectedSyllables: 4 });
   });
 });

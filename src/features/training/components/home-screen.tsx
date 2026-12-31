@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 import { Kiki } from "@/components/brand";
+import { Collapsible } from "@/components/common/collapsible";
 import { DoseRing } from "@/components/common/dose-ring";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -15,6 +16,7 @@ import { recommendSongs } from "@/core/domain";
 import { weekDose } from "@/features/progress/lib/stats";
 import { cn } from "@/lib/utils";
 
+import { FeedbackCard } from "./feedback-card";
 import { JourneyCard } from "./journey-card";
 export function HomeScreen() {
   const t = useTranslations("home");
@@ -131,6 +133,7 @@ export function HomeScreen() {
           level={profile.level}
           unlockedDay={profile.journeyUnlockedDay ?? 0}
         />
+        <FeedbackCard />
 
         {showSongs && featured ? (
           <section
@@ -243,18 +246,15 @@ export function HomeScreen() {
         ) : null}
 
         <section
-          aria-labelledby="info"
-          className="flex animate-rise gap-3 rounded-3xl bg-muted p-4 text-base"
+          className="animate-rise"
           style={{ "--i": 4 } as React.CSSProperties}
         >
-          <Info className="mt-0.5 size-6 shrink-0" aria-hidden="true" />
-          <div className="space-y-1">
-            <h2 id="info" className="font-extrabold">
-              {t("info")}
-            </h2>
-            <p>{t("dose")}</p>
-            <p>{t("checkup")}</p>
-          </div>
+          <Collapsible label={t("info")} icon={<Info className="size-5" />} defaultOpen>
+            <div className="space-y-1 rounded-3xl bg-muted p-4 text-base">
+              <p>{t("dose")}</p>
+              <p>{t("checkup")}</p>
+            </div>
+          </Collapsible>
         </section>
       </div>
     </div>

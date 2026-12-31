@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-import { mockCommunity, mockSpeech, POST_ID } from "./community-mocks";
+import { ARTICLE_SLUG, mockCommunity, mockSpeech, POST_ID } from "./community-mocks";
 
 const ROUTES = [
   "/onboarding",
@@ -9,6 +9,7 @@ const ROUTES = [
   "/board",
   "/komunitas",
   `/komunitas/${POST_ID}`,
+  `/komunitas/baca/${ARTICLE_SLUG}`,
   "/komunitas/tulis",
   "/komunitas/saya",
   "/progress",
@@ -189,6 +190,40 @@ test.describe("laptop layout", () => {
         `${route}: axe violations`,
       ).toEqual([]);
     }
+  });
+
+  test("the side menu collapses to icons, remembers it, and opens again", async ({
+    page,
+  }) => {
+    await mockSpeech(page);
+    await mockCommunity(page);
+    await seedLocalData(page);
+    await page.goto("/home");
+    const nav = page.getByRole("navigation", { name: "Navigasi utama" });
+
+    const open = await nav.boundingBox();
+    expect(open?.width ?? 0).toBeGreaterThan(150);
+
+    await page.getByRole("button", { name: "Ciutkan menu" }).click();
+    await expect(page.getByRole("button", { name: "Lebarkan menu" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    await expect
+      .poll(async () => (await nav.boundingBox())?.width ?? 999)
+      .toBeLessThan(120);
+    await expect(page.getByRole("link", { name: "Papan Frasa" })).toBeVisible();
+
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await expect
+      .poll(async () => (await nav.boundingBox())?.width ?? 999)
+      .toBeLessThan(120);
+
+    await page.getByRole("button", { name: "Lebarkan menu" }).click();
+    await expect
+      .poll(async () => (await nav.boundingBox())?.width ?? 0)
+      .toBeGreaterThan(150);
   });
 });
 

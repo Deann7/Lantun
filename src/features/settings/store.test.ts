@@ -16,6 +16,16 @@ describe("settings store", () => {
     expect(state.tapHand).toBe("left");
     expect(state.latencyMs).toBe(0);
     expect(state.guideVolume).toBeNull();
+    expect(state.practiceSpeed).toBe(1);
+    expect(state.reminderMinutes).toBe(10);
+  });
+
+  it("keeps the chosen practice speed and reminder interval", () => {
+    const { setPracticeSpeed, setReminderMinutes } = useSettingsStore.getState();
+    setPracticeSpeed(0.5);
+    setReminderMinutes(0);
+    const stored = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) ?? "null");
+    expect(stored.state).toMatchObject({ practiceSpeed: 0.5, reminderMinutes: 0 });
   });
 
   it("persists changes to localStorage and restores them", async () => {

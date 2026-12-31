@@ -7,9 +7,20 @@ Requires PostgreSQL 15+ (default for new Supabase projects).
 1. `migrations/0001_init.sql`: tables, triggers, RLS, RPCs, weekly view, `recordings` bucket. Safe to re-run.
 2. `migrations/0002_sync_ids.sql`: lets the app supply `patients.id` and `level_history.id` so sync is idempotent. Safe to re-run.
 3. `migrations/0003_community.sql`: Komunitas (posts, replies, reports, moderation RPCs, feeds, 6 sample posts). Safe to re-run. Review before running.
-4. `seed.sql`: no data; safe to skip.
-5. Dashboard, Authentication, Providers: enable Email. For local testing, turn off "Confirm email" if you do not want to verify addresses.
-6. Copy the project URL and the anon (publishable) key into `.env.local` (see `.env.example`).
+4. `migrations/0004_journey_audio.sql`: journey columns (`sessions.quest_id`, `journey_day`), `quest_progress`, `therapist_feedback`, `reference_audio` (published voice clips; AI-generated rows must record provider, voice and generation time), `articulation_media`, `phrase_attempts.acoustic`, recording consent, RPCs `add_therapist_feedback`, `set_journey_unlock`, `set_recording_consent`, and the public buckets `reference-audio` and `content-media`. Safe to re-run.
+5. `migrations/0005_content.sql`: Pustaka (`content_categories`, `community_content`) with 3 starter items marked "unreviewed". Safe to re-run.
+6. `seed.sql`: no data; safe to skip.
+7. Dashboard, Authentication, Providers: enable Email. For local testing, turn off "Confirm email" if you do not want to verify addresses. Add the deployed domain to Authentication, URL Configuration (Site URL and Redirect URLs).
+8. Copy the project URL and the anon (publishable) key into `.env.local` (see `.env.example`).
+
+The app keeps working before 0004 and 0005 are applied: the sync layer falls back to the older table shape. New features (journey sync, feedback, consent, library) only appear after the migrations run.
+
+## Audio stored in the database
+
+- `recordings` (private): patient recordings. Uploaded only after the owner gives recording consent (`set_recording_consent`); the owner can delete them from Settings.
+- `reference-audio` (public bucket) plus table `reference_audio`: voice clips for Kiki and the guide. Every row says whether it is `human` or `ai`. AI rows require `provider`, `voice` and `generated_at`. Only `app_admins` can write.
+- Publish the clips in `public/voice` with `scripts/upload-reference-audio.py` (`--dry-run` first). It needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the environment; never commit the key.
+- `articulation_media` and `content-media`: images or videos for articulation guides and library covers, uploaded by admins.
 
 Komunitas admins and verified professionals are managed only in the SQL editor:
 

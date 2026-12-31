@@ -83,6 +83,49 @@ export async function setPlanAction(formData: FormData): Promise<void> {
   revalidatePath("/therapist");
 }
 
+const feedbackSchema = z.object({
+  patientId: z.uuid(),
+  body: z.string().trim().min(1).max(1000),
+  recommended: z.array(z.string().trim().min(1).max(100)).max(20),
+});
+
+export async function addFeedbackAction(formData: FormData): Promise<void> {
+  const parsed = feedbackSchema.parse({
+    patientId: formData.get("patientId"),
+    body: formData.get("body") ?? "",
+    recommended: formData.getAll("recommended").map(String),
+  });
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("add_therapist_feedback", {
+    pid: parsed.patientId,
+    body: parsed.body,
+    recommended: parsed.recommended,
+  });
+  if (error) throw new Error("feedback_failed");
+  revalidatePath(`/therapist/patients/${parsed.patientId}`);
+}
+
+const unlockSchema = z.object({
+  patientId: z.uuid(),
+  day: z.coerce.number().int().min(0).max(365),
+});
+
+export async function setJourneyUnlockAction(formData: FormData): Promise<void> {
+  const parsed = unlockSchema.parse({
+    patientId: formData.get("patientId"),
+    day: formData.get("day"),
+  });
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_journey_unlock", {
+    pid: parsed.patientId,
+    day: parsed.day,
+  });
+  if (error) throw new Error("unlock_failed");
+  revalidatePath(`/therapist/patients/${parsed.patientId}`);
+}
+
 export async function signOutAction(): Promise<void> {
   if (isSupabaseConfigured()) {
     const supabase = await createClient();

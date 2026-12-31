@@ -113,6 +113,7 @@ export class PitchTracker {
     const frame: PitchFrame = {
       tMs: Math.round(performance.now() - this.startedAt),
       hz: detectPitchFrame(this.samples, this.context.sampleRate),
+      rms: Math.round(rms(this.samples) * 10_000) / 10_000,
     };
     this.frames.push(frame);
     this.listener?.(frame);

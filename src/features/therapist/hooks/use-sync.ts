@@ -45,5 +45,38 @@ export function useSync() {
     return linkPatient(store, createSupabaseGateway(getBrowserClient()), userId);
   }, [store, userId]);
 
-  return { auth, running, report, syncNow, link, canSync: userId !== null };
+  /** Records the caregiver's choice on this device and, when linked, on the server too. */
+  const setConsent = useCallback(
+    async (granted: boolean) => {
+      await store.profile.update({ recordingConsentAt: granted ? Date.now() : null });
+      const profile = await store.profile.get();
+      if (userId && profile?.remotePatientId) {
+        await createSupabaseGateway(getBrowserClient())
+          .setRecordingConsent(profile.remotePatientId, granted)
+          .catch(() => undefined);
+      }
+    },
+    [store, userId],
+  );
+
+  /** Withdraws consent and removes every recording of this patient from the server. */
+  const deleteServerRecordings = useCallback(async () => {
+    const profile = await store.profile.get();
+    if (!userId || !profile?.remotePatientId) return 0;
+    const gateway = createSupabaseGateway(getBrowserClient());
+    const removed = await gateway.deleteRecordings(profile.remotePatientId);
+    await setConsent(false);
+    return removed;
+  }, [store, userId, setConsent]);
+
+  return {
+    auth,
+    running,
+    report,
+    syncNow,
+    link,
+    setConsent,
+    deleteServerRecordings,
+    canSync: userId !== null,
+  };
 }

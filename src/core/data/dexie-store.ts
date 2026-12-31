@@ -8,6 +8,7 @@ import type {
   CachedPostDetail,
   LocalAttempt,
   LocalBoardItem,
+  LocalFeedback,
   LocalLevelChange,
   LocalProfile,
   LocalRecording,
@@ -26,6 +27,7 @@ class LantunDb extends Dexie {
   communityFeed!: Table<CachedPost, string>;
   communityDetail!: Table<CachedPostDetail, string>;
   questProgress!: Table<QuestProgress, string>;
+  feedback!: Table<LocalFeedback, string>;
 
   constructor(name: string) {
     super(name);
@@ -48,6 +50,13 @@ class LantunDb extends Dexie {
       communityFeed: "id, section",
       communityDetail: "id",
       questProgress: "questId",
+    });
+    this.version(4).stores({
+      ...v1,
+      communityFeed: "id, section",
+      communityDetail: "id",
+      questProgress: "questId",
+      feedback: "id, createdAt",
     });
   }
 }
@@ -131,6 +140,11 @@ export function createDexieStore(name: string = DB_NAME): LantunStore {
       save: (progress) =>
         write(() => db.questProgress.put(progress)).then(() => undefined),
     },
+    feedback: {
+      list: () => db.feedback.orderBy("createdAt").reverse().toArray(),
+      addMany: (items) =>
+        write(() => db.feedback.bulkPut([...items])).then(() => undefined),
+    },
     community: {
       listFeed: (section) =>
         db.communityFeed
@@ -168,6 +182,7 @@ export function createDexieStore(name: string = DB_NAME): LantunStore {
             db.communityFeed,
             db.communityDetail,
             db.questProgress,
+            db.feedback,
           ],
           async () => {
             await Promise.all([
@@ -180,6 +195,7 @@ export function createDexieStore(name: string = DB_NAME): LantunStore {
               db.communityFeed.clear(),
               db.communityDetail.clear(),
               db.questProgress.clear(),
+              db.feedback.clear(),
             ]);
           },
         ),

@@ -7,12 +7,13 @@ import { Kiki, type KikiPose } from "@/components/brand";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getPhrase, getQuest, getSong } from "@/content";
-import { clampBpm, LEVEL_CONFIG, type Phrase } from "@/core/domain";
+import { LEVEL_CONFIG, type Phrase, scaledBpm } from "@/core/domain";
 import { useProfile } from "@/features/onboarding";
 import { useSettingsStore } from "@/features/settings";
 import { cn } from "@/lib/utils";
 
 import { type TrainingConfig, useTrainingSession } from "../hooks/use-training-session";
+import { ArticulationPanel } from "./articulation-panel";
 import { CaregiverScoreCard } from "./caregiver-score-card";
 import { PhraseDisplay } from "./phrase-display";
 import { PreSessionCheck } from "./pre-session-check";
@@ -54,6 +55,7 @@ export function TrainingScreen({
 }) {
   const t = useTranslations("training");
   const { profile, loading } = useProfile();
+  const speed = useSettingsStore((s) => s.practiceSpeed);
 
   if (loading) return <Skeleton className="h-96 w-full rounded-3xl" />;
   if (!profile) {
@@ -78,15 +80,17 @@ export function TrainingScreen({
   const found = questId ? getQuest(questId) : undefined;
   const quest =
     found && (song ? found.songId === song.id : found.phraseId === single?.id)
-      ? { id: found.id, minAttempts: found.minAttempts }
+      ? { id: found.id, minAttempts: found.minAttempts, day: found.day }
       : null;
   const config: TrainingConfig = {
     phrases,
     mode: rhythm ? "rhythm" : "karaoke",
     level: profile.level,
-    bpm: song
-      ? clampBpm(profile.level, song.bpm)
-      : LEVEL_CONFIG[profile.level].defaultBpm,
+    bpm: scaledBpm(
+      profile.level,
+      song ? song.bpm : LEVEL_CONFIG[profile.level].defaultBpm,
+      speed,
+    ),
     songId: song?.id ?? null,
     phraseId: single?.id ?? null,
     quest,
@@ -96,7 +100,7 @@ export function TrainingScreen({
 
   return (
     <TrainingSession
-      key={`${profile.level}-${song?.id ?? single?.id}-${quest?.id ?? ""}`}
+      key={`${profile.level}-${song?.id ?? single?.id}-${quest?.id ?? ""}-${speed}`}
       config={config}
       retryHref={quest ? `${baseHref}?quest=${encodeURIComponent(quest.id)}` : baseHref}
     />
@@ -208,6 +212,7 @@ function TrainingSession({
             showStress={!rhythm}
           />
         </div>
+        <ArticulationPanel phraseId={phrase.id} />
         {playing && kikiTurn ? (
           <p className="text-lg font-bold text-muted-foreground">{t("kikiSinging")}</p>
         ) : null}
@@ -231,6 +236,8 @@ function TrainingSession({
       {s.needsCaregiver ? (
         <CaregiverScoreCard
           praiseIndex={flow.phraseIndex + flow.step}
+          recording={s.pendingRecording}
+          acoustic={s.pendingAcoustic}
           onScore={actions.submitScore}
           onRepeat={actions.repeat}
         />

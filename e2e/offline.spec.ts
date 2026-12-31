@@ -83,6 +83,7 @@ test.describe("offline", () => {
     await expect(
       page.getByRole("heading", { name: "Komunitas", level: 1 }),
     ).toBeVisible();
+    await page.getByRole("tab", { name: "Cerita" }).click();
     await expect(page.getByText("Pagi yang pelan di teras").first()).toBeVisible();
     await expect(
       page.getByText("Anda sedang offline. Menampilkan tulisan yang tersimpan."),

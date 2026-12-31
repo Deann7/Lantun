@@ -1,3 +1,5 @@
+import { resolveClipUrl } from "@/core/audio/clip-url";
+
 import type { SpeakOptions, TTSEngine } from "./types";
 
 export interface AudioLike {
@@ -10,7 +12,7 @@ export interface AudioLike {
 }
 
 export interface ClipTTSOptions {
-  /** Exact spoken text → clip file name. */
+  /** Exact spoken text → clip file name (or full URL). */
   clips: Readonly<Record<string, string>>;
   baseUrl: string;
   /** Speaks anything without a recorded clip. */
@@ -20,19 +22,24 @@ export interface ClipTTSOptions {
 
 /** Plays pre-generated voice clips for known texts and falls back to another engine otherwise. */
 export class ClipTTS implements TTSEngine {
-  private readonly clips: Readonly<Record<string, string>>;
+  private clips: Record<string, string>;
   private readonly baseUrl: string;
   private readonly fallback: TTSEngine;
   private readonly createAudio: (src: string) => AudioLike;
   private current: { audio: AudioLike; settle: () => void } | null = null;
 
   constructor(options: ClipTTSOptions) {
-    this.clips = options.clips;
+    this.clips = { ...options.clips };
     this.baseUrl = options.baseUrl.endsWith("/")
       ? options.baseUrl
       : `${options.baseUrl}/`;
     this.fallback = options.fallback;
     this.createAudio = options.createAudio ?? ((src) => new Audio(src));
+  }
+
+  /** Adds or replaces clips, e.g. published voice recordings loaded from the database. */
+  addClips(extra: Readonly<Record<string, string>>): void {
+    this.clips = { ...this.clips, ...extra };
   }
 
   isSupported(): boolean {
@@ -44,7 +51,7 @@ export class ClipTTS implements TTSEngine {
     if (!file) return this.fallback.speak(text, options);
 
     this.cancel();
-    const audio = this.createAudio(`${this.baseUrl}${file}`);
+    const audio = this.createAudio(resolveClipUrl(this.baseUrl, file));
     try {
       await new Promise<void>((resolve, reject) => {
         const settle = () => resolve();

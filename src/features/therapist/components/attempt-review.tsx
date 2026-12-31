@@ -1,4 +1,5 @@
 import { getFormatter, getTranslations } from "next-intl/server";
+import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { getPhrase } from "@/content";
@@ -18,9 +19,18 @@ export interface AttemptView {
   reviewed_at: string | null;
   created_at: string;
   recording_path: string | null;
+  acoustic?: unknown;
 }
 
+const acousticSchema = z.object({
+  onsets: z.number(),
+  expectedSyllables: z.number(),
+  speakingMs: z.number(),
+  longestPauseMs: z.number(),
+});
+
 const dash = (v: number | null) => (v === null ? "–" : String(v));
+const seconds = (ms: number) => Math.round(ms / 100) / 10;
 
 export async function AttemptReview({
   attempt,
@@ -35,6 +45,7 @@ export async function AttemptReview({
   const format = await getFormatter();
   const phrase = getPhrase(attempt.phrase_id);
   const current = attempt.therapist_clarity_score ?? attempt.clarity_score ?? 0;
+  const acoustic = acousticSchema.safeParse(attempt.acoustic);
 
   return (
     <li className="space-y-3 rounded-2xl border border-border bg-card p-4">
@@ -56,6 +67,18 @@ export async function AttemptReview({
           clarity: dash(attempt.clarity_score),
         })}
       </p>
+
+      {acoustic.success ? (
+        <p className="text-sm text-muted-foreground">
+          {t("acoustic", {
+            onsets: acoustic.data.onsets,
+            expected: acoustic.data.expectedSyllables,
+            sec: seconds(acoustic.data.speakingMs),
+            pause: seconds(acoustic.data.longestPauseMs),
+          })}{" "}
+          {t("autoNote")}
+        </p>
+      ) : null}
 
       {audioUrl ? (
         <audio controls preload="none" src={audioUrl} className="w-full" />

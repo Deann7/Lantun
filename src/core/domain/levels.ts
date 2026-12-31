@@ -41,8 +41,21 @@ export const SESSION_MINUTES: Record<Mood, number> = { good: 20, okay: 15, tired
 
 export const DOSE = { minMinutes: 20, maxMinutes: 30, daysPerWeek: 5 } as const;
 
+export const MIN_BPM = 30;
+
 export function clampBpm(level: Level, bpm: number): number {
-  return Math.min(Math.max(Math.round(bpm), 40), LEVEL_CONFIG[level].maxBpm);
+  return Math.min(Math.max(Math.round(bpm), MIN_BPM), LEVEL_CONFIG[level].maxBpm);
+}
+
+export const PRACTICE_SPEEDS = [1, 0.75, 0.5] as const;
+export type PracticeSpeed = (typeof PRACTICE_SPEEDS)[number];
+
+/**
+ * Slows the practice tempo. The guide clips keep their own pitch and length, only the gaps
+ * between beats grow, so slowing down never distorts the voice or the sung notes.
+ */
+export function scaledBpm(level: Level, bpm: number, speed: PracticeSpeed): number {
+  return clampBpm(level, bpm * speed);
 }
 
 export function syllableCountFitsLevel(level: Level, count: number): boolean {

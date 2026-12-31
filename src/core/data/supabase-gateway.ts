@@ -9,6 +9,8 @@ import type {
   AttemptPatch,
   LevelInsert,
   PatientInsert,
+  QuestProgressInsert,
+  RemoteFeedback,
   RemoteGateway,
   RemoteLevelChange,
   RemotePlan,
@@ -24,6 +26,15 @@ const scoreSchema = z.union([z.literal(0), z.literal(1), z.literal(2)]);
 const planRow = z.object({
   current_level: levelSchema,
   training_mode: z.enum(TRAINING_MODES),
+  journey_unlocked_day: z.number().int().min(0).optional(),
+});
+const feedbackRow = z.object({
+  id: z.string(),
+  body: z.string(),
+  attempt_id: z.string().nullable(),
+  quest_id: z.string().nullable(),
+  recommended_quest_ids: z.array(z.string()),
+  created_at: z.string(),
 });
 const reviewRow = z.object({
   id: z.string(),
@@ -56,6 +67,38 @@ async function fetchAllPages<T>(
 
 function fail(error: { message: string } | null): void {
   if (error) throw new Error(error.message);
+}
+
+/**
+ * The server may not have run the newest migration yet. These codes mean "that column, table
+ * or function is not there", in which case the caller falls back to the older shape instead
+ * of failing the whole sync.
+ */
+const MISSING_SCHEMA_CODES = new Set([
+  "PGRST202",
+  "PGRST204",
+  "PGRST205",
+  "42703",
+  "42P01",
+  "42883",
+]);
+
+/** Copy of `row` without the given columns (used to fall back to an older table shape). */
+function without<T extends object, K extends keyof T>(
+  row: T,
+  ...columns: K[]
+): Omit<T, K> {
+  const copy = { ...row };
+  for (const column of columns) delete copy[column];
+  return copy;
+}
+
+function isMissingSchema(error: { code?: string; message: string } | null): boolean {
+  return (
+    error !== null &&
+    (MISSING_SCHEMA_CODES.has(error.code ?? "") ||
+      /could not find the .* (column|table|function)|does not exist/i.test(error.message))
+  );
 }
 
 function isAlreadyExists(error: { message: string; statusCode?: string }): boolean {
@@ -96,24 +139,33 @@ export function createSupabaseGateway(client: SupabaseClient<Database>): RemoteG
     },
 
     async fetchPlan(patientId): Promise<RemotePlan> {
-      const { data, error } = await client
+      let result = await client
         .from("patients")
-        .select("current_level, training_mode")
+        .select("current_level, training_mode, journey_unlocked_day")
         .eq("id", patientId)
         .single();
-      fail(error);
-      const row = planRow.parse(data);
-      return { level: row.current_level, mode: row.training_mode };
+      if (isMissingSchema(result.error)) {
+        result = (await client
+          .from("patients")
+          .select("current_level, training_mode")
+          .eq("id", patientId)
+          .single()) as unknown as typeof result;
+      }
+      fail(result.error);
+      const row = planRow.parse(result.data);
+      return {
+        level: row.current_level,
+        mode: row.training_mode,
+        journeyUnlockedDay: row.journey_unlocked_day ?? 0,
+      };
     },
 
     async insertSessions(rows: SessionInsert[]) {
-      fail(
-        (
-          await client
-            .from("sessions")
-            .upsert(rows, { onConflict: "id", ignoreDuplicates: true })
-        ).error,
-      );
+      const options = { onConflict: "id", ignoreDuplicates: true };
+      const { error } = await client.from("sessions").upsert(rows, options);
+      if (!isMissingSchema(error)) return fail(error);
+      const legacy = rows.map((r) => without(r, "quest_id", "journey_day"));
+      fail((await client.from("sessions").upsert(legacy, options)).error);
     },
 
     async updateSession(id: string, patch: SessionPatch) {
@@ -121,13 +173,11 @@ export function createSupabaseGateway(client: SupabaseClient<Database>): RemoteG
     },
 
     async insertAttempts(rows: AttemptInsert[]) {
-      fail(
-        (
-          await client
-            .from("phrase_attempts")
-            .upsert(rows, { onConflict: "id", ignoreDuplicates: true })
-        ).error,
-      );
+      const options = { onConflict: "id", ignoreDuplicates: true };
+      const { error } = await client.from("phrase_attempts").upsert(rows, options);
+      if (!isMissingSchema(error)) return fail(error);
+      const legacy = rows.map((r) => without(r, "acoustic"));
+      fail((await client.from("phrase_attempts").upsert(legacy, options)).error);
     },
 
     async updateAttempt(id: string, patch: AttemptPatch) {
@@ -205,6 +255,74 @@ export function createSupabaseGateway(client: SupabaseClient<Database>): RemoteG
           reason: r.reason,
           createdAt: Date.parse(r.created_at),
         }));
+    },
+
+    async upsertQuestProgress(rows: QuestProgressInsert[]) {
+      const { error } = await client
+        .from("quest_progress")
+        .upsert(rows, { onConflict: "patient_id,quest_id" });
+      if (isMissingSchema(error)) return;
+      fail(error);
+    },
+
+    async fetchFeedback(patientId): Promise<RemoteFeedback[]> {
+      const { data, error } = await client
+        .from("therapist_feedback")
+        .select("id, body, attempt_id, quest_id, recommended_quest_ids, created_at")
+        .eq("patient_id", patientId)
+        .order("created_at", { ascending: false })
+        .limit(50);
+      if (isMissingSchema(error)) return [];
+      fail(error);
+      return z
+        .array(feedbackRow)
+        .parse(data ?? [])
+        .map((r) => ({
+          id: r.id,
+          body: r.body,
+          attemptId: r.attempt_id,
+          questId: r.quest_id,
+          recommendedQuestIds: r.recommended_quest_ids,
+          createdAt: Date.parse(r.created_at),
+        }));
+    },
+
+    async setRecordingConsent(patientId, granted) {
+      const { error } = await client.rpc("set_recording_consent", {
+        pid: patientId,
+        granted,
+      });
+      if (isMissingSchema(error)) return;
+      fail(error);
+    },
+
+    async deleteRecordings(patientId) {
+      const { data, error } = await client
+        .from("phrase_attempts")
+        .select("recording_path")
+        .eq("patient_id", patientId)
+        .not("recording_path", "is", null);
+      fail(error);
+      const paths = (data ?? []).flatMap((r) =>
+        r.recording_path ? [r.recording_path] : [],
+      );
+      for (let i = 0; i < paths.length; i += 100) {
+        const removed = await client.storage
+          .from("recordings")
+          .remove(paths.slice(i, i + 100));
+        fail(removed.error);
+      }
+      if (paths.length > 0) {
+        fail(
+          (
+            await client
+              .from("phrase_attempts")
+              .update({ recording_path: null })
+              .eq("patient_id", patientId)
+          ).error,
+        );
+      }
+      return paths.length;
     },
   };
 }

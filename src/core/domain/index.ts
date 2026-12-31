@@ -1,3 +1,4 @@
+export * from "./acoustics";
 export * from "./board";
 export * from "./journey";
 export * from "./leveling";

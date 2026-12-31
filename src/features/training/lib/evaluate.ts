@@ -1,4 +1,6 @@
 import {
+  type AcousticMetrics,
+  analyzeAttempt,
   beatTimesMs,
   type Level,
   type PitchFrame,
@@ -22,6 +24,8 @@ export interface TurnEvaluation {
   rhythm: Score;
   /** Karaoke only; null when too little of the turn was voiced or no mic was available. */
   intonation: Score | null;
+  /** Experimental measures of what the microphone heard; null without a usable recording. */
+  acoustic: AcousticMetrics | null;
 }
 
 export function evaluatePatientTurn(input: TurnEvaluationInput): TurnEvaluation {
@@ -35,5 +39,5 @@ export function evaluatePatientTurn(input: TurnEvaluationInput): TurnEvaluation 
           targetPitches: plan.syllables.map((s) => s.pitch),
         })
       : null;
-  return { rhythm, intonation };
+  return { rhythm, intonation, acoustic: analyzeAttempt(contour, beatTimesMs(plan)) };
 }

@@ -2,9 +2,55 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 
+import { type Level, LEVELS } from "@/core/domain";
+
 import { requireTherapist } from "../lib/session";
-import { AttemptReview } from "./attempt-review";
+import { AttemptReview, type AttemptView } from "./attempt-review";
+import { FeedbackPanel } from "./feedback-panel";
+import { JourneyOverview } from "./journey-overview";
 import { PlanForm } from "./plan-form";
+import { buildCompareGroups, RecordingCompare } from "./recording-compare";
+
+type Client = Extract<
+  Awaited<ReturnType<typeof requireTherapist>>,
+  { status: "ok" }
+>["supabase"];
+
+const ATTEMPT_COLUMNS =
+  "id, phrase_id, step, support, rhythm_score, intonation_score, clarity_score, therapist_clarity_score, therapist_note, reviewed_at, created_at, recording_path";
+
+/** Older databases have no journey column yet; the page must keep working there. */
+async function loadPatient(supabase: Client, patientId: string) {
+  const full = await supabase
+    .from("patients")
+    .select("id, alias, current_level, training_mode, journey_unlocked_day")
+    .eq("id", patientId)
+    .maybeSingle();
+  if (!full.error) return full.data;
+  const legacy = await supabase
+    .from("patients")
+    .select("id, alias, current_level, training_mode")
+    .eq("id", patientId)
+    .maybeSingle();
+  return legacy.data ? { ...legacy.data, journey_unlocked_day: 0 } : null;
+}
+
+async function loadAttempts(supabase: Client, patientId: string): Promise<AttemptView[]> {
+  const full = await supabase
+    .from("phrase_attempts")
+    .select(`${ATTEMPT_COLUMNS}, acoustic`)
+    .eq("patient_id", patientId)
+    .order("created_at", { ascending: false })
+    .limit(60);
+  if (!full.error) return full.data;
+  const legacy = await supabase
+    .from("phrase_attempts")
+    .select(ATTEMPT_COLUMNS)
+    .eq("patient_id", patientId)
+    .order("created_at", { ascending: false })
+    .limit(60);
+  return legacy.data ?? [];
+}
 
 export async function PatientDetail({ patientId }: { patientId: string }) {
   const t = await getTranslations("therapist");
@@ -13,31 +59,33 @@ export async function PatientDetail({ patientId }: { patientId: string }) {
   if (ctx.status === "not-configured") return <p>{t("notConfigured")}</p>;
 
   const { supabase } = ctx;
-  const patient = await supabase
-    .from("patients")
-    .select("id, alias, current_level, training_mode")
-    .eq("id", patientId)
-    .maybeSingle();
-  if (!patient.data) notFound();
+  const patient = await loadPatient(supabase, patientId);
+  if (!patient) notFound();
+  const level: Level = (LEVELS as readonly string[]).includes(patient.current_level)
+    ? (patient.current_level as Level)
+    : "A";
 
-  const [weekly, attempts] = await Promise.all([
+  const [weekly, rows, progress, feedback] = await Promise.all([
     supabase
       .from("v_patient_weekly_summary")
       .select("week_start, sessions, total_minutes, avg_score_pct")
       .eq("patient_id", patientId)
       .order("week_start", { ascending: false })
       .limit(8),
+    loadAttempts(supabase, patientId),
     supabase
-      .from("phrase_attempts")
-      .select(
-        "id, phrase_id, step, support, rhythm_score, intonation_score, clarity_score, therapist_clarity_score, therapist_note, reviewed_at, created_at, recording_path",
-      )
+      .from("quest_progress")
+      .select("quest_id, completed_at, attempts, score_pct")
+      .eq("patient_id", patientId),
+    supabase
+      .from("therapist_feedback")
+      .select("id, body, recommended_quest_ids, created_at")
       .eq("patient_id", patientId)
       .order("created_at", { ascending: false })
       .limit(20),
   ]);
+  const migrated = !progress.error && !feedback.error;
 
-  const rows = attempts.data ?? [];
   const paths = rows.flatMap((a) => (a.recording_path ? [a.recording_path] : []));
   const signed = paths.length
     ? await supabase.storage.from("recordings").createSignedUrls(paths, 3600)
@@ -47,6 +95,7 @@ export async function PatientDetail({ patientId }: { patientId: string }) {
       s.path && s.signedUrl ? [[s.path, s.signedUrl] as const] : [],
     ),
   );
+  const compareGroups = buildCompareGroups(rows, (path) => urlByPath.get(path) ?? null);
 
   return (
     <div className="space-y-8">
@@ -57,14 +106,34 @@ export async function PatientDetail({ patientId }: { patientId: string }) {
         >
           ← {t("back")}
         </Link>
-        <h1 className="text-2xl font-extrabold">{patient.data.alias}</h1>
+        <h1 className="text-2xl font-extrabold">{patient.alias}</h1>
       </div>
 
       <PlanForm
         patientId={patientId}
-        level={patient.data.current_level}
-        mode={patient.data.training_mode}
+        level={patient.current_level}
+        mode={patient.training_mode}
       />
+
+      {migrated ? (
+        <>
+          <JourneyOverview
+            patientId={patientId}
+            level={level}
+            rows={progress.data ?? []}
+            unlockedDay={patient.journey_unlocked_day}
+          />
+          <FeedbackPanel
+            patientId={patientId}
+            level={level}
+            history={feedback.data ?? []}
+          />
+        </>
+      ) : (
+        <p role="note" className="rounded-2xl bg-muted p-4 text-sm">
+          {t("migrationNeeded")}
+        </p>
+      )}
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold">{t("weekly")}</h2>
@@ -101,6 +170,8 @@ export async function PatientDetail({ patientId }: { patientId: string }) {
           </div>
         )}
       </section>
+
+      <RecordingCompare groups={compareGroups} />
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold">{t("review")}</h2>

@@ -20,7 +20,7 @@ import {
   type TrainingMode,
 } from "@/core/domain";
 import { useTts } from "@/core/tts";
-import { useSettingsStore } from "@/features/settings";
+import { useActivityStore, useSettingsStore } from "@/features/settings";
 
 import { evaluatePatientTurn, type TurnEvaluation } from "../lib/evaluate";
 import {
@@ -43,7 +43,7 @@ export interface TrainingConfig {
   songId: string | null;
   phraseId: string | null;
   /** Journey quest this session counts towards, if it was started from the journey. */
-  quest?: { id: string; minAttempts: number } | null;
+  quest?: { id: string; minAttempts: number; day: number } | null;
 }
 
 export interface SessionResult {
@@ -63,6 +63,7 @@ export function useTrainingSession(config: TrainingConfig) {
   const { phrases, mode, level, bpm } = config;
   const questId = config.quest?.id ?? null;
   const questMinAttempts = config.quest?.minAttempts ?? 0;
+  const questDay = config.quest?.day ?? null;
   const store = useDataStore();
   const tts = useTts();
   const latencyMs = useSettingsStore((s) => s.latencyMs);
@@ -217,6 +218,7 @@ export function useTrainingSession(config: TrainingConfig) {
         songId: config.songId,
         phraseId: config.phraseId,
         questId,
+        journeyDay: questDay,
         mood: chosenMood,
         startedAt: startedAtRef.current,
         endedAt: null,
@@ -227,7 +229,7 @@ export function useTrainingSession(config: TrainingConfig) {
         syncedAt: null,
       });
     },
-    [store, mode, level, config.songId, config.phraseId, questId, latencyMs],
+    [store, mode, level, config.songId, config.phraseId, questId, questDay, latencyMs],
   );
 
   const play = useCallback(async () => {
@@ -297,6 +299,7 @@ export function useTrainingSession(config: TrainingConfig) {
         therapistNote: null,
         reviewedAt: null,
         recordingPath: null,
+        acoustic: pending.evaluation.acoustic,
         updatedAt: now,
         syncedInsertAt: null,
         syncedAt: null,
@@ -327,6 +330,14 @@ export function useTrainingSession(config: TrainingConfig) {
     if (flow.status === "scoring" && flow.step < 4 && pending) void submitScore(null);
   }, [flow.status, flow.step, pending, submitScore]);
 
+  // A turn, a recording or a rating is in progress: rest reminders wait until it is over.
+  const setBusy = useActivityStore((s) => s.setBusy);
+  const turnInProgress = flow.status === "playing" || flow.status === "scoring";
+  useEffect(() => {
+    setBusy(turnInProgress);
+    return () => setBusy(false);
+  }, [turnInProgress, setBusy]);
+
   const speakQuestion = useCallback(
     (text: string) => {
       void tts.speak(text, { rate: 0.8 }).catch(() => undefined);
@@ -346,6 +357,8 @@ export function useTrainingSession(config: TrainingConfig) {
     timeUp,
     result,
     needsCaregiver,
+    pendingRecording: pending?.recording?.blob ?? null,
+    pendingAcoustic: pending?.evaluation.acoustic ?? null,
     actions: {
       begin,
       play,

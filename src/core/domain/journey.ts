@@ -5,6 +5,8 @@ export type QuestKind = "song" | "rhythm";
 
 export interface Quest {
   id: string;
+  /** Journey day this quest belongs to. */
+  day: number;
   kind: QuestKind;
   title: string;
   description: string;
@@ -32,6 +34,8 @@ export interface QuestProgress {
   sessionId: string;
   attempts: number;
   scorePct: number | null;
+  /** When this completion reached the server; absent until synced. */
+  syncedAt?: number | null;
 }
 
 export type DayStatus = "locked" | "available" | "in_progress" | "completed" | "review";

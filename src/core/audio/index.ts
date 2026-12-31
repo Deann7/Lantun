@@ -5,6 +5,7 @@ export {
   unlockAudio,
 } from "./audio-context";
 export { loadClipBuffer, loadClipBuffers } from "./clip-loader";
+export { resolveClipUrl } from "./clip-url";
 export {
   clampLatencyMs,
   estimateLatencyMs,

@@ -15,6 +15,285 @@ export type Database = {
         Update: { created_at?: string; user_id?: string };
         Relationships: [];
       };
+      articulation_media: {
+        Row: {
+          alt_text: string;
+          caption_text: string | null;
+          content_key: string;
+          created_at: string;
+          duration_ms: number | null;
+          generated_at: string | null;
+          id: string;
+          media_type: string;
+          provider: string | null;
+          review_status: string;
+          source: string;
+          status: string;
+          storage_path: string;
+          updated_at: string;
+        };
+        Insert: {
+          alt_text: string;
+          caption_text?: string | null;
+          content_key: string;
+          created_at?: string;
+          duration_ms?: number | null;
+          generated_at?: string | null;
+          id?: string;
+          media_type: string;
+          provider?: string | null;
+          review_status?: string;
+          source: string;
+          status?: string;
+          storage_path: string;
+          updated_at?: string;
+        };
+        Update: {
+          alt_text?: string;
+          caption_text?: string | null;
+          content_key?: string;
+          created_at?: string;
+          duration_ms?: number | null;
+          generated_at?: string | null;
+          id?: string;
+          media_type?: string;
+          provider?: string | null;
+          review_status?: string;
+          source?: string;
+          status?: string;
+          storage_path?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      community_content: {
+        Row: {
+          author_name: string | null;
+          body: string;
+          category_slug: string;
+          clinical_review_status: string;
+          content_type: string;
+          cover_image_alt: string | null;
+          cover_image_url: string | null;
+          created_at: string;
+          id: string;
+          image_credit: string | null;
+          keywords: string[];
+          published_at: string | null;
+          slug: string;
+          source_name: string | null;
+          source_url: string | null;
+          status: string;
+          summary: string;
+          title: string;
+          transcript: string | null;
+          updated_at: string;
+          video_provider: string | null;
+          video_url: string | null;
+        };
+        Insert: {
+          author_name?: string | null;
+          body?: string;
+          category_slug: string;
+          clinical_review_status?: string;
+          content_type: string;
+          cover_image_alt?: string | null;
+          cover_image_url?: string | null;
+          created_at?: string;
+          id?: string;
+          image_credit?: string | null;
+          keywords?: string[];
+          published_at?: string | null;
+          slug: string;
+          source_name?: string | null;
+          source_url?: string | null;
+          status?: string;
+          summary: string;
+          title: string;
+          transcript?: string | null;
+          updated_at?: string;
+          video_provider?: string | null;
+          video_url?: string | null;
+        };
+        Update: {
+          author_name?: string | null;
+          body?: string;
+          category_slug?: string;
+          clinical_review_status?: string;
+          content_type?: string;
+          cover_image_alt?: string | null;
+          cover_image_url?: string | null;
+          created_at?: string;
+          id?: string;
+          image_credit?: string | null;
+          keywords?: string[];
+          published_at?: string | null;
+          slug?: string;
+          source_name?: string | null;
+          source_url?: string | null;
+          status?: string;
+          summary?: string;
+          title?: string;
+          transcript?: string | null;
+          updated_at?: string;
+          video_provider?: string | null;
+          video_url?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_content_category_slug_fkey";
+            columns: ["category_slug"];
+            isOneToOne: false;
+            referencedRelation: "content_categories";
+            referencedColumns: ["slug"];
+          },
+        ];
+      };
+      content_categories: {
+        Row: { label: string; slug: string; sort_order: number };
+        Insert: { label: string; slug: string; sort_order?: number };
+        Update: { label?: string; slug?: string; sort_order?: number };
+        Relationships: [];
+      };
+      quest_progress: {
+        Row: {
+          attempts: number;
+          completed_at: string;
+          patient_id: string;
+          quest_id: string;
+          score_pct: number | null;
+          session_id: string | null;
+        };
+        Insert: {
+          attempts: number;
+          completed_at: string;
+          patient_id: string;
+          quest_id: string;
+          score_pct?: number | null;
+          session_id?: string | null;
+        };
+        Update: {
+          attempts?: number;
+          completed_at?: string;
+          patient_id?: string;
+          quest_id?: string;
+          score_pct?: number | null;
+          session_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "quest_progress_patient_id_fkey";
+            columns: ["patient_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      reference_audio: {
+        Row: {
+          content_key: string;
+          content_sha256: string | null;
+          created_at: string;
+          duration_ms: number | null;
+          generated_at: string | null;
+          generation_settings: Json;
+          id: string;
+          kind: string;
+          language: string;
+          mime_type: string;
+          provider: string | null;
+          review_status: string;
+          source: string;
+          status: string;
+          storage_path: string;
+          updated_at: string;
+          version: number;
+          voice: string | null;
+        };
+        Insert: {
+          content_key: string;
+          content_sha256?: string | null;
+          created_at?: string;
+          duration_ms?: number | null;
+          generated_at?: string | null;
+          generation_settings?: Json;
+          id?: string;
+          kind: string;
+          language?: string;
+          mime_type: string;
+          provider?: string | null;
+          review_status?: string;
+          source: string;
+          status?: string;
+          storage_path: string;
+          updated_at?: string;
+          version?: number;
+          voice?: string | null;
+        };
+        Update: {
+          content_key?: string;
+          content_sha256?: string | null;
+          created_at?: string;
+          duration_ms?: number | null;
+          generated_at?: string | null;
+          generation_settings?: Json;
+          id?: string;
+          kind?: string;
+          language?: string;
+          mime_type?: string;
+          provider?: string | null;
+          review_status?: string;
+          source?: string;
+          status?: string;
+          storage_path?: string;
+          updated_at?: string;
+          version?: number;
+          voice?: string | null;
+        };
+        Relationships: [];
+      };
+      therapist_feedback: {
+        Row: {
+          attempt_id: string | null;
+          body: string;
+          created_at: string;
+          id: string;
+          patient_id: string;
+          quest_id: string | null;
+          recommended_quest_ids: string[];
+          therapist_id: string;
+        };
+        Insert: {
+          attempt_id?: string | null;
+          body: string;
+          created_at?: string;
+          id?: string;
+          patient_id: string;
+          quest_id?: string | null;
+          recommended_quest_ids?: string[];
+          therapist_id: string;
+        };
+        Update: {
+          attempt_id?: string | null;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          patient_id?: string;
+          quest_id?: string | null;
+          recommended_quest_ids?: string[];
+          therapist_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "therapist_feedback_patient_id_fkey";
+            columns: ["patient_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       community_posts: {
         Row: {
           author_alias: string;
@@ -292,7 +571,9 @@ export type Database = {
           favorite_artists: string[];
           favorite_genres: string[];
           id: string;
+          journey_unlocked_day: number;
           owner_id: string;
+          recording_consent_at: string | null;
           tap_hand: string;
           training_mode: string;
           updated_at: string;
@@ -307,7 +588,9 @@ export type Database = {
           favorite_artists?: string[];
           favorite_genres?: string[];
           id?: string;
+          journey_unlocked_day?: number;
           owner_id: string;
+          recording_consent_at?: string | null;
           tap_hand?: string;
           training_mode?: string;
           updated_at?: string;
@@ -322,7 +605,9 @@ export type Database = {
           favorite_artists?: string[];
           favorite_genres?: string[];
           id?: string;
+          journey_unlocked_day?: number;
           owner_id?: string;
+          recording_consent_at?: string | null;
           tap_hand?: string;
           training_mode?: string;
           updated_at?: string;
@@ -339,6 +624,7 @@ export type Database = {
       };
       phrase_attempts: {
         Row: {
+          acoustic: Json | null;
           clarity_score: number | null;
           created_at: string;
           id: string;
@@ -355,6 +641,7 @@ export type Database = {
           therapist_note: string | null;
         };
         Insert: {
+          acoustic?: Json | null;
           clarity_score?: number | null;
           created_at?: string;
           id?: string;
@@ -371,6 +658,7 @@ export type Database = {
           therapist_note?: string | null;
         };
         Update: {
+          acoustic?: Json | null;
           clarity_score?: number | null;
           created_at?: string;
           id?: string;
@@ -464,12 +752,14 @@ export type Database = {
           created_at: string;
           ended_at: string | null;
           id: string;
+          journey_day: number | null;
           latency_ms: number | null;
           level: string;
           mode: string;
           mood: string | null;
           patient_id: string;
           phrase_id: string | null;
+          quest_id: string | null;
           score_pct: number | null;
           song_id: string | null;
           started_at: string;
@@ -478,12 +768,14 @@ export type Database = {
           created_at?: string;
           ended_at?: string | null;
           id?: string;
+          journey_day?: number | null;
           latency_ms?: number | null;
           level: string;
           mode: string;
           mood?: string | null;
           patient_id: string;
           phrase_id?: string | null;
+          quest_id?: string | null;
           score_pct?: number | null;
           song_id?: string | null;
           started_at?: string;
@@ -492,12 +784,14 @@ export type Database = {
           created_at?: string;
           ended_at?: string | null;
           id?: string;
+          journey_day?: number | null;
           latency_ms?: number | null;
           level?: string;
           mode?: string;
           mood?: string | null;
           patient_id?: string;
           phrase_id?: string | null;
+          quest_id?: string | null;
           score_pct?: number | null;
           song_id?: string | null;
           started_at?: string;
@@ -603,9 +897,35 @@ export type Database = {
       };
     };
     Functions: {
+      add_therapist_feedback: {
+        Args: {
+          attempt_id?: string;
+          body: string;
+          pid: string;
+          quest_id?: string;
+          recommended?: string[];
+        };
+        Returns: string;
+      };
       community_alias: {
         Args: { uid: string };
         Returns: string;
+      };
+      community_content_before_write: {
+        Args: never;
+        Returns: unknown;
+      };
+      set_journey_unlock: {
+        Args: { day: number; pid: string };
+        Returns: undefined;
+      };
+      set_recording_consent: {
+        Args: { granted: boolean; pid: string };
+        Returns: undefined;
+      };
+      touch_updated_at: {
+        Args: never;
+        Returns: unknown;
       };
       is_app_admin: {
         Args: never;

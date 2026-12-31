@@ -3,16 +3,23 @@
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import type { Score } from "@/core/domain";
+import type { AcousticMetrics, Score } from "@/core/domain";
+
+import { AcousticSummary } from "./acoustic-summary";
+import { RecordingPreview } from "./recording-preview";
 
 const OPTIONS: readonly Score[] = [0, 1, 2];
 
 export function CaregiverScoreCard({
   praiseIndex,
+  recording,
+  acoustic,
   onScore,
   onRepeat,
 }: {
   praiseIndex: number;
+  recording: Blob | null;
+  acoustic: AcousticMetrics | null;
   onScore: (score: Score | null) => void;
   onRepeat: () => void;
 }) {
@@ -26,6 +33,8 @@ export function CaregiverScoreCard({
       className="space-y-4 rounded-3xl border-2 border-border bg-card p-5"
     >
       <p className="text-lg font-bold text-secondary-foreground">{t(praise)}</p>
+      <RecordingPreview recording={recording} />
+      <AcousticSummary acoustic={acoustic} />
       <div>
         <h2 id="score-title" className="text-2xl font-extrabold">
           {t("scoreTitle")}

@@ -46,6 +46,13 @@ describe("ClipTTS", () => {
     expect(fallback.calls).toHaveLength(0);
   });
 
+  it("plays a full URL as it is and lets added clips replace bundled ones", async () => {
+    const { tts, created } = make("end");
+    tts.addClips({ Halo: "https://cdn.test/kiki/halo.mp3" });
+    await tts.speak("Halo");
+    expect(created[0]?.src).toBe("https://cdn.test/kiki/halo.mp3");
+  });
+
   it("uses the fallback voice for text without a clip", async () => {
     const { tts, fallback, created } = make("end");
     await tts.speak("Teks lain");

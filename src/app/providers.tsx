@@ -13,6 +13,7 @@ import { DataStoreProvider } from "@/core/data";
 import { TtsProvider } from "@/core/tts";
 import { SettingsSync } from "@/features/settings";
 import { AutoSync } from "@/features/therapist/components/auto-sync";
+import { RemoteVoiceLoader } from "@/features/training";
 import type { Locale } from "@/i18n/config";
 
 export function Providers({
@@ -36,6 +37,7 @@ export function Providers({
             <MotionConfig reducedMotion="user">
               <DataStoreProvider>
                 <TtsProvider voice={KIKI_VOICE}>
+                  <RemoteVoiceLoader />
                   <SettingsSync />
                   <AutoSync />
                   {children}

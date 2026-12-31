@@ -1,13 +1,14 @@
 import type { Level, TrainingMode } from "@/core/domain";
-import type { TablesInsert } from "@/types/database.types";
+import type { Json, TablesInsert } from "@/types/database.types";
 
 import type { LantunStore } from "./repositories";
-import type { LocalAttempt, LocalProfile, LocalSession } from "./types";
+import type { LocalAttempt, LocalFeedback, LocalProfile, LocalSession } from "./types";
 
 export type SessionInsert = TablesInsert<"sessions">;
 export type AttemptInsert = TablesInsert<"phrase_attempts">;
 export type LevelInsert = TablesInsert<"level_history">;
 export type PatientInsert = TablesInsert<"patients">;
+export type QuestProgressInsert = TablesInsert<"quest_progress">;
 
 export type SessionPatch = Pick<
   SessionInsert,
@@ -34,6 +35,8 @@ export type AttemptPatch = Pick<
 export interface RemotePlan {
   level: Level;
   mode: TrainingMode;
+  /** Highest journey day a therapist opened; 0 when none (or the server has no such column yet). */
+  journeyUnlockedDay: number;
 }
 
 export interface RemoteReview {
@@ -42,6 +45,8 @@ export interface RemoteReview {
   note: string | null;
   reviewedAt: number | null;
 }
+
+export type RemoteFeedback = LocalFeedback;
 
 export interface RemoteLevelChange {
   id: string;
@@ -69,10 +74,17 @@ export interface RemoteGateway {
   insertAttempts(rows: AttemptInsert[]): Promise<void>;
   updateAttempt(id: string, patch: AttemptPatch): Promise<void>;
   insertLevelChanges(rows: LevelInsert[]): Promise<void>;
+  /** A finished quest replaces the earlier completion of the same quest. */
+  upsertQuestProgress(rows: QuestProgressInsert[]): Promise<void>;
   uploadRecording(path: string, blob: Blob, contentType: string): Promise<UploadResult>;
   /** Reviews made at or after `sinceMs` (all of them when null). */
   fetchReviews(patientId: string, sinceMs: number | null): Promise<RemoteReview[]>;
   fetchTherapistLevelChanges(patientId: string): Promise<RemoteLevelChange[]>;
+  fetchFeedback(patientId: string): Promise<RemoteFeedback[]>;
+  /** Records or withdraws consent to keep recordings on the server. */
+  setRecordingConsent(patientId: string, granted: boolean): Promise<void>;
+  /** Removes every stored recording of the patient from the server; returns how many. */
+  deleteRecordings(patientId: string): Promise<number>;
 }
 
 export interface SyncReport {
@@ -80,7 +92,9 @@ export interface SyncReport {
   sessions: number;
   attempts: number;
   recordings: number;
+  quests: number;
   reviewsApplied: number;
+  feedbackReceived: number;
   planApplied: boolean;
   errors: string[];
 }
@@ -95,6 +109,8 @@ export function toSessionInsert(s: LocalSession, patientId: string): SessionInse
     level: s.level,
     song_id: s.songId,
     phrase_id: s.phraseId,
+    quest_id: s.questId ?? null,
+    journey_day: s.journeyDay ?? null,
     mood: s.mood,
     started_at: iso(s.startedAt),
     ended_at: s.endedAt === null ? null : iso(s.endedAt),
@@ -140,6 +156,7 @@ export function toAttemptInsert(
     intonation_score: a.intonation,
     clarity_score: a.clarity,
     recording_path: recordingPath,
+    acoustic: a.acoustic ? ({ ...a.acoustic } satisfies Json) : null,
   };
 }
 
@@ -214,7 +231,9 @@ async function runSyncOnce(
     sessions: 0,
     attempts: 0,
     recordings: 0,
+    quests: 0,
     reviewsApplied: 0,
+    feedbackReceived: 0,
     planApplied: false,
     errors: [],
   };
@@ -222,6 +241,13 @@ async function runSyncOnce(
   const stored = await store.profile.get();
   if (!stored) return { ...report, skipped: "no-profile" };
   if (!stored.remotePatientId) return { ...report, skipped: "not-linked" };
+  // Recordings leave the device only after the caregiver agreed to it.
+  const consented = stored.recordingConsentAt != null;
+  const pathFor = (
+    patientId: string,
+    a: Pick<LocalAttempt, "id" | "sessionId">,
+    rec: { ext: string } | undefined,
+  ) => (consented && rec ? recordingPathFor(patientId, a, rec.ext) : null);
 
   const mark = () => {
     const t = now();
@@ -283,13 +309,7 @@ async function runSyncOnce(
     const rows: AttemptInsert[] = [];
     for (const a of fresh) {
       const rec = a.hasRecording ? await store.attempts.getRecording(a.id) : undefined;
-      rows.push(
-        toAttemptInsert(
-          a,
-          patientId,
-          rec ? recordingPathFor(patientId, a, rec.ext) : null,
-        ),
-      );
+      rows.push(toAttemptInsert(a, patientId, pathFor(patientId, a, rec)));
     }
     if (rows.length > 0) {
       await inBatches(rows, (batch) => gateway.insertAttempts(batch));
@@ -304,18 +324,18 @@ async function runSyncOnce(
     );
     for (const a of edited) {
       const rec = a.hasRecording ? await store.attempts.getRecording(a.id) : undefined;
-      await gateway.updateAttempt(
-        a.id,
-        toAttemptPatch(a, rec ? recordingPathFor(patientId, a, rec.ext) : null),
-      );
+      await gateway.updateAttempt(a.id, toAttemptPatch(a, pathFor(patientId, a, rec)));
       await store.attempts.update(a.id, mark());
     }
 
     // recordingPath is set once a recording is safely on the server, so settled attempts
     // are skipped without loading their audio.
-    for (const a of (await store.attempts.listAll()).filter(
-      (x) => x.syncedInsertAt !== null && x.hasRecording && x.recordingPath === null,
-    )) {
+    const toUpload = consented
+      ? (await store.attempts.listAll()).filter(
+          (x) => x.syncedInsertAt !== null && x.hasRecording && x.recordingPath === null,
+        )
+      : [];
+    for (const a of toUpload) {
       const rec = await store.attempts.getRecording(a.id);
       if (!rec) continue;
       const path = recordingPathFor(patientId, a, rec.ext);
@@ -325,11 +345,36 @@ async function runSyncOnce(
           await store.attempts.markRecordingUploaded(a.id, now());
           report.recordings += 1;
         }
+        // The row may have been inserted before consent, without a path.
+        await gateway.updateAttempt(a.id, toAttemptPatch(a, path));
         await store.attempts.update(a.id, { recordingPath: path, ...mark() });
       } catch {
         report.errors.push("recording");
       }
     }
+  });
+
+  await step(report.errors, "quests", async () => {
+    const syncedSessions = new Set(
+      (await store.sessions.list())
+        .filter((s) => s.syncedInsertAt !== null)
+        .map((s) => s.id),
+    );
+    const pending = (await store.quests.list()).filter((q) => q.syncedAt == null);
+    if (pending.length === 0) return;
+    await inBatches(
+      pending.map<QuestProgressInsert>((q) => ({
+        patient_id: patientId,
+        quest_id: q.questId,
+        session_id: syncedSessions.has(q.sessionId) ? q.sessionId : null,
+        completed_at: iso(q.completedAt),
+        attempts: q.attempts,
+        score_pct: q.scorePct,
+      })),
+      (batch) => gateway.upsertQuestProgress(batch),
+    );
+    for (const q of pending) await store.quests.save({ ...q, syncedAt: now() });
+    report.quests += pending.length;
   });
 
   await step(report.errors, "levels", async () => {
@@ -383,6 +428,16 @@ async function runSyncOnce(
     }
   });
 
+  await step(report.errors, "feedback", async () => {
+    const known = new Set((await store.feedback.list()).map((f) => f.id));
+    const fresh = (await gateway.fetchFeedback(patientId)).filter(
+      (f) => !known.has(f.id),
+    );
+    if (fresh.length === 0) return;
+    await store.feedback.addMany(fresh);
+    report.feedbackReceived += fresh.length;
+  });
+
   return report;
 }
 
@@ -429,6 +484,10 @@ async function syncPlan(
   patientId: string,
 ): Promise<boolean> {
   const remote = await gateway.fetchPlan(patientId);
+  // A therapist can only open more days; the caregiver's own openings are kept.
+  if (remote.journeyUnlockedDay > (profile.journeyUnlockedDay ?? 0)) {
+    await store.profile.update({ journeyUnlockedDay: remote.journeyUnlockedDay });
+  }
   const last = profile.syncedPlan;
   const remoteChanged =
     last !== null && (remote.level !== last.level || remote.mode !== last.mode);
@@ -437,7 +496,7 @@ async function syncPlan(
     await store.profile.update({
       level: remote.level,
       mode: remote.mode,
-      syncedPlan: remote,
+      syncedPlan: { level: remote.level, mode: remote.mode },
     });
     return true;
   }

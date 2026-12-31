@@ -80,7 +80,16 @@ export function SettingsPanel() {
   const largeText = useSettingsStore((s) => s.largeText);
   const locale = useSettingsStore((s) => s.locale);
   const tapHand = useSettingsStore((s) => s.tapHand);
-  const { setTheme, setLargeText, setLocale, setTapHand } = useSettingsStore.getState();
+  const practiceSpeed = useSettingsStore((s) => s.practiceSpeed);
+  const reminderMinutes = useSettingsStore((s) => s.reminderMinutes);
+  const {
+    setTheme,
+    setLargeText,
+    setLocale,
+    setTapHand,
+    setPracticeSpeed,
+    setReminderMinutes,
+  } = useSettingsStore.getState();
 
   return (
     <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
@@ -128,6 +137,33 @@ export function SettingsPanel() {
           options={[
             { value: "left", label: t("tapLeft") },
             { value: "right", label: t("tapRight") },
+          ]}
+        />
+      </Row>
+
+      <Row title={t("practiceSpeed")} hint={t("practiceSpeedHint")}>
+        <ChoiceGroup<"1" | "0.75" | "0.5">
+          label={t("practiceSpeed")}
+          value={String(practiceSpeed) as "1" | "0.75" | "0.5"}
+          onChange={(value) => setPracticeSpeed(Number(value) as 1 | 0.75 | 0.5)}
+          options={[
+            { value: "1", label: t("speedNormal") },
+            { value: "0.75", label: t("speedSlow") },
+            { value: "0.5", label: t("speedSlower") },
+          ]}
+        />
+      </Row>
+
+      <Row title={t("reminder")} hint={t("reminderHint")}>
+        <ChoiceGroup<"0" | "5" | "10" | "15">
+          label={t("reminder")}
+          value={String(reminderMinutes) as "0" | "5" | "10" | "15"}
+          onChange={(value) => setReminderMinutes(Number(value) as 0 | 5 | 10 | 15)}
+          options={[
+            { value: "0", label: t("reminderOff") },
+            { value: "5", label: t("reminderEvery", { min: 5 }) },
+            { value: "10", label: t("reminderEvery", { min: 10 }) },
+            { value: "15", label: t("reminderEvery", { min: 15 }) },
           ]}
         />
       </Row>
