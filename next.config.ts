@@ -18,6 +18,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   async redirects() {
     return [
       { source: "/pojok-cerita", destination: "/komunitas", permanent: true },
