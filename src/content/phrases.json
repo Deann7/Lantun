@@ -1,0 +1,373 @@
+[
+  {
+    "id": "a-halo",
+    "text": "Halo",
+    "words": [["ha", "lo"]],
+    "category": "greeting",
+    "functional": true,
+    "level": "A"
+  },
+  {
+    "id": "a-selamat",
+    "text": "Selamat",
+    "words": [["se", "la", "mat"]],
+    "category": "greeting",
+    "functional": true,
+    "level": "A"
+  },
+  {
+    "id": "a-minum",
+    "text": "Minum",
+    "words": [["mi", "num"]],
+    "category": "needs",
+    "functional": true,
+    "level": "A"
+  },
+  {
+    "id": "a-makan",
+    "text": "Makan",
+    "words": [["ma", "kan"]],
+    "category": "needs",
+    "functional": true,
+    "level": "A"
+  },
+  {
+    "id": "a-tolong",
+    "text": "Tolong",
+    "words": [["to", "long"]],
+    "category": "needs",
+    "functional": true,
+    "level": "A"
+  },
+  {
+    "id": "a-lapar",
+    "text": "Lapar",
+    "words": [["la", "par"]],
+    "category": "needs",
+    "functional": true,
+    "level": "A"
+  },
+  {
+    "id": "a-sakit",
+    "text": "Sakit",
+    "words": [["sa", "kit"]],
+    "category": "feelings",
+    "functional": true,
+    "level": "A"
+  },
+  {
+    "id": "a-capek",
+    "text": "Capek",
+    "words": [["ca", "pek"]],
+    "category": "feelings",
+    "functional": true,
+    "level": "A"
+  },
+  {
+    "id": "a-senang",
+    "text": "Senang",
+    "words": [["se", "nang"]],
+    "category": "feelings",
+    "functional": false,
+    "level": "A"
+  },
+  {
+    "id": "a-pulang",
+    "text": "Pulang",
+    "words": [["pu", "lang"]],
+    "category": "daily",
+    "functional": false,
+    "level": "A"
+  },
+  {
+    "id": "a-ibu",
+    "text": "Ibu",
+    "words": [["i", "bu"]],
+    "category": "family",
+    "functional": false,
+    "level": "A"
+  },
+  {
+    "id": "a-bapak",
+    "text": "Bapak",
+    "words": [["ba", "pak"]],
+    "category": "family",
+    "functional": false,
+    "level": "A"
+  },
+
+  {
+    "id": "b-mau-minum",
+    "text": "Mau minum",
+    "words": [
+      ["ma", "u"],
+      ["mi", "num"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "B"
+  },
+  {
+    "id": "b-mau-makan",
+    "text": "Mau makan",
+    "words": [
+      ["ma", "u"],
+      ["ma", "kan"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "B"
+  },
+  {
+    "id": "b-saya-lapar",
+    "text": "Saya lapar",
+    "words": [
+      ["sa", "ya"],
+      ["la", "par"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "B"
+  },
+  {
+    "id": "b-saya-capek",
+    "text": "Saya capek",
+    "words": [
+      ["sa", "ya"],
+      ["ca", "pek"]
+    ],
+    "category": "feelings",
+    "functional": true,
+    "level": "B"
+  },
+  {
+    "id": "b-tolong-saya",
+    "text": "Tolong saya",
+    "words": [
+      ["to", "long"],
+      ["sa", "ya"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "B"
+  },
+  {
+    "id": "b-sudah-makan",
+    "text": "Sudah makan",
+    "words": [
+      ["su", "dah"],
+      ["ma", "kan"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "B"
+  },
+  {
+    "id": "b-saya-senang",
+    "text": "Saya senang",
+    "words": [
+      ["sa", "ya"],
+      ["se", "nang"]
+    ],
+    "category": "feelings",
+    "functional": false,
+    "level": "B"
+  },
+  {
+    "id": "b-ibu-datang",
+    "text": "Ibu datang",
+    "words": [
+      ["i", "bu"],
+      ["da", "tang"]
+    ],
+    "category": "family",
+    "functional": false,
+    "level": "B"
+  },
+  {
+    "id": "b-ayo-pulang",
+    "text": "Ayo pulang",
+    "words": [
+      ["a", "yo"],
+      ["pu", "lang"]
+    ],
+    "category": "daily",
+    "functional": false,
+    "level": "B"
+  },
+  {
+    "id": "b-selamat-pagi",
+    "text": "Selamat pagi",
+    "words": [
+      ["se", "la", "mat"],
+      ["pa", "gi"]
+    ],
+    "category": "greeting",
+    "functional": true,
+    "level": "B"
+  },
+  {
+    "id": "b-selamat-malam",
+    "text": "Selamat malam",
+    "words": [
+      ["se", "la", "mat"],
+      ["ma", "lam"]
+    ],
+    "category": "greeting",
+    "functional": true,
+    "level": "B"
+  },
+  {
+    "id": "b-terima-kasih",
+    "text": "Terima kasih",
+    "words": [
+      ["te", "ri", "ma"],
+      ["ka", "sih"]
+    ],
+    "category": "greeting",
+    "functional": true,
+    "level": "B"
+  },
+
+  {
+    "id": "c-saya-mau-minum-air",
+    "text": "Saya mau minum air",
+    "words": [
+      ["sa", "ya"],
+      ["ma", "u"],
+      ["mi", "num"],
+      ["a", "ir"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-tolong-ambilkan-air",
+    "text": "Tolong ambilkan air",
+    "words": [
+      ["to", "long"],
+      ["am", "bil", "kan"],
+      ["a", "ir"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-saya-sudah-makan",
+    "text": "Saya sudah makan",
+    "words": [
+      ["sa", "ya"],
+      ["su", "dah"],
+      ["ma", "kan"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-saya-ingin-istirahat",
+    "text": "Saya ingin istirahat",
+    "words": [
+      ["sa", "ya"],
+      ["in", "gin"],
+      ["is", "ti", "ra", "hat"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-saya-ke-kamar-mandi",
+    "text": "Saya mau ke kamar mandi",
+    "words": [["sa", "ya"], ["ma", "u"], ["ke"], ["ka", "mar"], ["man", "di"]],
+    "category": "needs",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-tolong-panggilkan-dokter",
+    "text": "Tolong panggilkan dokter",
+    "words": [
+      ["to", "long"],
+      ["pang", "gil", "kan"],
+      ["dok", "ter"]
+    ],
+    "category": "needs",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-kepala-saya-pusing",
+    "text": "Kepala saya pusing",
+    "words": [
+      ["ke", "pa", "la"],
+      ["sa", "ya"],
+      ["pu", "sing"]
+    ],
+    "category": "feelings",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-terima-kasih-banyak",
+    "text": "Terima kasih banyak",
+    "words": [
+      ["te", "ri", "ma"],
+      ["ka", "sih"],
+      ["ba", "nyak"]
+    ],
+    "category": "greeting",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-selamat-pagi-ibu",
+    "text": "Selamat pagi Ibu",
+    "words": [
+      ["se", "la", "mat"],
+      ["pa", "gi"],
+      ["i", "bu"]
+    ],
+    "category": "greeting",
+    "functional": true,
+    "level": "C"
+  },
+  {
+    "id": "c-saya-sayang-keluarga",
+    "text": "Saya sayang keluarga",
+    "words": [
+      ["sa", "ya"],
+      ["sa", "yang"],
+      ["ke", "lu", "ar", "ga"]
+    ],
+    "category": "family",
+    "functional": false,
+    "level": "C"
+  },
+  {
+    "id": "c-hari-ini-cerah",
+    "text": "Hari ini cerah",
+    "words": [
+      ["ha", "ri"],
+      ["i", "ni"],
+      ["ce", "rah"]
+    ],
+    "category": "daily",
+    "functional": false,
+    "level": "C"
+  },
+  {
+    "id": "c-ayo-kita-jalan",
+    "text": "Ayo kita jalan",
+    "words": [
+      ["a", "yo"],
+      ["ki", "ta"],
+      ["ja", "lan"]
+    ],
+    "category": "daily",
+    "functional": false,
+    "level": "C"
+  }
+]

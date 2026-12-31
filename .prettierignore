@@ -1,0 +1,10 @@
+.next
+node_modules
+coverage
+playwright-report
+test-results
+public/sw*
+package-lock.json
+src/components/ui
+.github
+AGENTS.md

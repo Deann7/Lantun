@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Kiki, teman latihan Lantun"><title>Kiki, teman latihan Lantun</title>
+<ellipse cx="100" cy="188" rx="46" ry="6" fill="#5A3A1E" opacity="0.12"/>
+<g fill="#E8832E"><path d="M84 170 q-2 12 -10 16 h22 q-6 -4 -6 -16z"/><path d="M116 170 q2 12 10 16 h-22 q6 -4 6 -16z"/></g>
+<g fill="#EDB22E"><path d="M48 108 C30 114 26 138 40 150 C52 146 58 128 56 112Z" transform="rotate(0 54 112)"/><path d="M152 108 C170 114 174 138 160 150 C148 146 142 128 144 112Z" transform="rotate(0 146 112)"/></g>
+<path d="M95 34 C88 20 98 12 102 24 C106 12 118 18 108 34Z" fill="#F9C846"/>
+<path d="M100 30 C142 30 160 64 160 102 C160 148 134 174 100 174 C66 174 40 148 40 102 C40 64 58 30 100 30Z" fill="#F9C846"/>
+<ellipse cx="78" cy="62" rx="18" ry="10" fill="#FFF3C4" opacity="0.6"/>
+<ellipse cx="100" cy="140" rx="36" ry="26" fill="#FFE28F"/>
+<path d="M56 120 Q100 140 144 120 L144 131 Q100 152 56 131Z" fill="#6FBF9B"/>
+<path d="M118 136 L132 162 L112 156Z" fill="#5AAE89"/>
+<g stroke="#3B2A1A" stroke-width="5" stroke-linecap="round" fill="none"><path d="M74 90 q8 -9 16 0"/><path d="M110 90 q8 -9 16 0"/></g>
+<ellipse cx="68" cy="104" rx="9" ry="5.5" fill="#F4A38C" opacity="0.55"/>
+<ellipse cx="132" cy="104" rx="9" ry="5.5" fill="#F4A38C" opacity="0.55"/>
+<path d="M91 99 Q100 93 109 99 Q100 111 91 99Z" fill="#F28C38"/>
+</svg>

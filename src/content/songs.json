@@ -1,0 +1,180 @@
+[
+  {
+    "id": "lagu-pagi",
+    "title": "Lagu Pagi",
+    "genre": "pop-ceria",
+    "styleOf": ["Sheila on 7"],
+    "level": "A",
+    "bpm": 60,
+    "phraseIds": ["a-halo", "a-selamat", "a-minum", "a-makan"],
+    "chorusPhraseId": "a-selamat",
+    "chorusRepeats": 3,
+    "eraFrom": 1999,
+    "eraTo": 2008
+  },
+  {
+    "id": "ibu-dan-bapak",
+    "title": "Ibu dan Bapak",
+    "genre": "keroncong",
+    "styleOf": ["Hetty Koes Endang"],
+    "level": "A",
+    "bpm": 56,
+    "phraseIds": ["a-ibu", "a-bapak", "a-senang", "a-pulang"],
+    "chorusPhraseId": "a-ibu",
+    "chorusRepeats": 2,
+    "eraFrom": 1955,
+    "eraTo": 1975
+  },
+  {
+    "id": "tolong-kecil",
+    "title": "Tolong Kecil",
+    "genre": "dangdut",
+    "styleOf": ["Rhoma Irama"],
+    "level": "A",
+    "bpm": 66,
+    "phraseIds": ["a-tolong", "a-minum", "a-lapar", "a-makan"],
+    "chorusPhraseId": "a-tolong",
+    "chorusRepeats": 3,
+    "eraFrom": 1975,
+    "eraTo": 1992
+  },
+  {
+    "id": "santai-sore",
+    "title": "Santai Sore",
+    "genre": "pop-lawas",
+    "styleOf": ["Chrisye"],
+    "level": "A",
+    "bpm": 58,
+    "phraseIds": ["a-capek", "a-senang", "a-pulang", "a-halo"],
+    "chorusPhraseId": "a-senang",
+    "chorusRepeats": 2,
+    "eraFrom": 1980,
+    "eraTo": 1996
+  },
+
+  {
+    "id": "selamat-pagi-dunia",
+    "title": "Selamat Pagi Dunia",
+    "genre": "pop-ceria",
+    "styleOf": ["Sheila on 7"],
+    "level": "B",
+    "bpm": 80,
+    "phraseIds": ["b-selamat-pagi", "b-saya-senang", "b-mau-minum", "b-terima-kasih"],
+    "chorusPhraseId": "b-selamat-pagi",
+    "chorusRepeats": 3,
+    "eraFrom": 1999,
+    "eraTo": 2008
+  },
+  {
+    "id": "dapur-dangdut",
+    "title": "Dapur Dangdut",
+    "genre": "dangdut",
+    "styleOf": ["Rhoma Irama"],
+    "level": "B",
+    "bpm": 86,
+    "phraseIds": ["b-saya-lapar", "b-mau-makan", "b-sudah-makan", "b-terima-kasih"],
+    "chorusPhraseId": "b-mau-makan",
+    "chorusRepeats": 3,
+    "eraFrom": 1975,
+    "eraTo": 1992
+  },
+  {
+    "id": "keroncong-malam",
+    "title": "Keroncong Malam",
+    "genre": "keroncong",
+    "styleOf": ["Hetty Koes Endang"],
+    "level": "B",
+    "bpm": 72,
+    "phraseIds": ["b-selamat-malam", "b-ibu-datang", "b-saya-capek", "b-ayo-pulang"],
+    "chorusPhraseId": "b-selamat-malam",
+    "chorusRepeats": 2,
+    "eraFrom": 1955,
+    "eraTo": 1975
+  },
+  {
+    "id": "campursari-sore",
+    "title": "Campursari Sore",
+    "genre": "campursari",
+    "styleOf": ["Didi Kempot"],
+    "level": "B",
+    "bpm": 76,
+    "phraseIds": ["b-ayo-pulang", "b-tolong-saya", "b-terima-kasih", "b-saya-senang"],
+    "chorusPhraseId": "b-terima-kasih",
+    "chorusRepeats": 3,
+    "eraFrom": 1995,
+    "eraTo": 2020
+  },
+
+  {
+    "id": "segelas-air",
+    "title": "Segelas Air",
+    "genre": "pop-lawas",
+    "styleOf": ["Chrisye"],
+    "level": "C",
+    "bpm": 96,
+    "phraseIds": [
+      "c-saya-mau-minum-air",
+      "c-tolong-ambilkan-air",
+      "c-terima-kasih-banyak",
+      "c-hari-ini-cerah"
+    ],
+    "chorusPhraseId": "c-terima-kasih-banyak",
+    "chorusRepeats": 3,
+    "eraFrom": 1980,
+    "eraTo": 1996
+  },
+  {
+    "id": "sayang-keluarga",
+    "title": "Sayang Keluarga",
+    "genre": "religi",
+    "styleOf": ["Bimbo"],
+    "level": "C",
+    "bpm": 84,
+    "phraseIds": [
+      "c-saya-sayang-keluarga",
+      "c-selamat-pagi-ibu",
+      "c-saya-sudah-makan",
+      "c-terima-kasih-banyak"
+    ],
+    "chorusPhraseId": "c-saya-sayang-keluarga",
+    "chorusRepeats": 2,
+    "eraFrom": 1975,
+    "eraTo": 1995
+  },
+  {
+    "id": "ayo-jalan",
+    "title": "Ayo Jalan",
+    "genre": "pop-ceria",
+    "styleOf": ["Sheila on 7"],
+    "level": "C",
+    "bpm": 104,
+    "phraseIds": [
+      "c-ayo-kita-jalan",
+      "c-hari-ini-cerah",
+      "c-saya-ingin-istirahat",
+      "c-selamat-pagi-ibu"
+    ],
+    "chorusPhraseId": "c-ayo-kita-jalan",
+    "chorusRepeats": 3,
+    "eraFrom": 1999,
+    "eraTo": 2008
+  },
+  {
+    "id": "minta-tolong",
+    "title": "Minta Tolong",
+    "genre": "dangdut",
+    "styleOf": ["Rhoma Irama"],
+    "level": "C",
+    "bpm": 100,
+    "phraseIds": [
+      "c-tolong-panggilkan-dokter",
+      "c-saya-ke-kamar-mandi",
+      "c-kepala-saya-pusing",
+      "c-tolong-ambilkan-air"
+    ],
+    "chorusPhraseId": "c-tolong-ambilkan-air",
+    "chorusRepeats": 3,
+    "eraFrom": 1975,
+    "eraTo": 1992
+  }
+]

@@ -1,0 +1,530 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
+  --color-kiki: var(--kiki);
+  --color-kiki-beak: var(--kiki-beak);
+  --color-ink-muted: var(--ink-muted);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 1.25rem;
+  --background: #fff8ee;
+  --foreground: #4a3426;
+  --card: #ffffff;
+  --card-foreground: #4a3426;
+  --popover: #ffffff;
+  --popover-foreground: #4a3426;
+  --primary: #f2a541;
+  --primary-foreground: #4a3426;
+  --primary-pressed: #c9802a;
+  --mint: #7fc4a0;
+  --peach: #f7c9a8;
+  --kiki: #f8d24f;
+  --kiki-shade: #c9a02a;
+  --kiki-beak: #ee8f3d;
+  --kiki-beak-dark: #b8651f;
+  --secondary: var(--mint);
+  --secondary-foreground: #4a3426;
+  --accent: var(--peach);
+  --accent-foreground: #4a3426;
+  --muted: #f6ebda;
+  /* #9B8574 (--ink-muted) is 3.3:1 on the page: icons, borders and large text only. */
+  --ink-muted: #9b8574;
+  --muted-foreground: #6f5a4a;
+  --danger-soft: #fbe1dc;
+  --destructive: #b3382c;
+  --destructive-foreground: #ffffff;
+  --border: #e6d5bb;
+  --input: #9b8574;
+  --ring: #8a5a12;
+}
+
+.dark {
+  --background: #1e1712;
+  --foreground: #f5e9dc;
+  --card: #2a211b;
+  --card-foreground: #f5e9dc;
+  --popover: #2a211b;
+  --popover-foreground: #f5e9dc;
+  --primary: #e8a44c;
+  --primary-foreground: #1e1712;
+  --primary-pressed: #a06a1e;
+  --mint: #6fb394;
+  --peach: #d9ae90;
+  --kiki: #ecc94b;
+  --kiki-shade: #a98322;
+  --kiki-beak: #e08a3c;
+  --kiki-beak-dark: #c47a30;
+  --secondary: var(--mint);
+  --secondary-foreground: #1e1712;
+  --accent: var(--peach);
+  --accent-foreground: #1e1712;
+  --muted: #342a22;
+  --ink-muted: #b9a595;
+  --muted-foreground: #b9a595;
+  --danger-soft: #4a2a26;
+  --destructive: #f08a80;
+  --destructive-foreground: #2a0f0c;
+  --border: #4a3d32;
+  --input: #8a7767;
+  --ring: #e8a44c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  html[data-text="large"] {
+    font-size: 118%;
+  }
+  @media (min-width: 1024px) {
+    html {
+      font-size: 112.5%;
+    }
+    html[data-text="large"] {
+      font-size: 130%;
+    }
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility pressable {
+  --pressable-color: var(--primary-pressed);
+  box-shadow: 0 6px 0 0 var(--pressable-color);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+
+  &:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 0 var(--pressable-color);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@utility tap-target {
+  min-height: 56px;
+  min-width: 56px;
+}
+
+@utility phrase-text {
+  font-size: 2.5rem;
+  line-height: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+/* Gentle entrance: fade and a small rise. Stagger with style="--i: n". */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@utility animate-pop {
+  animation: pop-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility animate-soft-pulse {
+  animation: soft-pulse 2.8s ease-in-out infinite;
+}
+
+/* Kiki: the official artwork is layered, so each part can move on its own. */
+.kiki-part {
+  transform-box: view-box;
+}
+
+.kiki-wing-l {
+  transform-origin: 54px 112px;
+  transform: rotate(var(--wing-l, 0deg));
+}
+
+.kiki-wing-r {
+  transform-origin: 146px 112px;
+  transform: rotate(var(--wing-r, 0deg));
+}
+
+.kiki-eyes-open {
+  transform-origin: 100px 88px;
+}
+
+.kiki-eyes-happy {
+  opacity: 0;
+}
+
+.kiki-beak {
+  transform-origin: 100px 98px;
+}
+
+.kiki-foot-l {
+  transform-origin: 85px 170px;
+}
+
+.kiki-fx {
+  opacity: 0;
+}
+
+@keyframes kiki-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes kiki-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.92);
+  }
+}
+
+@keyframes kiki-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-9px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes kiki-tilt {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes kiki-wave-r {
+  0%,
+  100% {
+    transform: rotate(-48deg);
+  }
+  50% {
+    transform: rotate(-74deg);
+  }
+}
+
+@keyframes kiki-flap {
+  0%,
+  100% {
+    transform: rotate(var(--base, 62deg));
+  }
+  50% {
+    transform: rotate(calc(var(--base, 62deg) * 0.8));
+  }
+}
+
+/* Idle sequence (8s): eyes open, a blink, a happy squint, open again. */
+@keyframes kiki-eyes-idle {
+  0%,
+  40%,
+  48%,
+  66%,
+  82%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  44% {
+    opacity: 1;
+    transform: scaleY(0.1);
+  }
+  70%,
+  78% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes kiki-happy-idle {
+  0%,
+  66%,
+  82%,
+  100% {
+    opacity: 0;
+  }
+  70%,
+  78% {
+    opacity: 1;
+  }
+}
+
+@keyframes kiki-sing-beak {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.45);
+  }
+}
+
+@keyframes kiki-tap-foot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-6px) rotate(-8deg);
+  }
+}
+
+@keyframes kiki-float {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  30%,
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes kiki-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kiki-wave-sound {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.kiki[data-pose="idle"] .kiki-all,
+.kiki[data-pose="tap"] .kiki-all {
+  animation: kiki-bob 3.4s ease-in-out infinite;
+}
+
+.kiki[data-pose="wave"] .kiki-all {
+  animation: kiki-bob 3s ease-in-out infinite;
+}
+
+.kiki[data-pose="rest"] .kiki-all {
+  animation: kiki-bob 5.5s ease-in-out infinite;
+}
+
+.kiki[data-pose="cheer"] .kiki-all {
+  animation: kiki-hop 1.8s ease-in-out infinite;
+}
+
+.kiki[data-pose="sing"] .kiki-all {
+  animation: kiki-bob 2.4s ease-in-out infinite;
+}
+
+.kiki[data-pose="listen"] .kiki-all {
+  transform-origin: 100px 172px;
+  animation: kiki-tilt 3.6s ease-in-out infinite;
+}
+
+.kiki[data-pose="idle"] .kiki-eyes-open,
+.kiki[data-pose="wave"] .kiki-eyes-open {
+  animation: kiki-eyes-idle 8s ease-in-out infinite;
+}
+
+.kiki[data-pose="idle"] .kiki-eyes-happy,
+.kiki[data-pose="wave"] .kiki-eyes-happy {
+  animation: kiki-happy-idle 8s ease-in-out infinite;
+}
+
+.kiki[data-pose="sing"] .kiki-eyes-open,
+.kiki[data-pose="rest"] .kiki-eyes-open {
+  opacity: 0;
+}
+
+.kiki[data-pose="sing"] .kiki-eyes-happy,
+.kiki[data-pose="rest"] .kiki-eyes-happy {
+  opacity: 1;
+}
+
+.kiki[data-pose="wave"] .kiki-wing-r {
+  --wing-r: -60deg;
+  animation: kiki-wave-r 1.9s ease-in-out infinite;
+}
+
+.kiki[data-pose="cheer"] .kiki-wing-l {
+  --wing-l: 62deg;
+  --base: 62deg;
+  animation: kiki-flap 1.8s ease-in-out infinite;
+}
+
+.kiki[data-pose="cheer"] .kiki-wing-r {
+  --wing-r: -62deg;
+  --base: -62deg;
+  animation: kiki-flap 1.8s ease-in-out infinite;
+}
+
+.kiki[data-pose="sing"] .kiki-beak {
+  animation: kiki-sing-beak 1.2s ease-in-out infinite;
+}
+
+.kiki[data-pose="tap"] .kiki-foot-l {
+  animation: kiki-tap-foot 1s ease-in-out infinite;
+}
+
+.kiki[data-pose="idle"] .kiki-shadow,
+.kiki[data-pose="wave"] .kiki-shadow,
+.kiki[data-pose="tap"] .kiki-shadow {
+  transform-origin: 100px 188px;
+  animation: kiki-shadow 3.4s ease-in-out infinite;
+}
+
+.kiki[data-pose="sing"] .kiki-fx-notes,
+.kiki[data-pose="rest"] .kiki-fx-zzz {
+  opacity: 1;
+}
+
+.kiki[data-pose="sing"] .kiki-note {
+  animation: kiki-float 2.6s ease-out infinite;
+  animation-delay: calc(var(--n, 0) * 1.1s);
+}
+
+.kiki[data-pose="rest"] .kiki-z {
+  animation: kiki-float 3.6s ease-out infinite;
+  animation-delay: calc(var(--n, 0) * 1.4s);
+}
+
+.kiki[data-pose="listen"] .kiki-fx-waves {
+  opacity: 1;
+}
+
+.kiki[data-pose="listen"] .kiki-wave {
+  animation: kiki-wave-sound 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--n, 0) * 0.3s);
+}
+
+.kiki[data-pose="cheer"] .kiki-fx-sparkles {
+  opacity: 1;
+}
+
+.kiki[data-pose="cheer"] .kiki-sparkle {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: kiki-twinkle 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--n, 0) * 0.4s);
+}

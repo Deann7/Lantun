@@ -1,0 +1,321 @@
+{
+  "voice": "id-ID-GadisNeural",
+  "clips": {
+    "Halo": "f3681d8bf189.mp3",
+    "Selamat": "d62223d4e790.mp3",
+    "Minum": "b1af11648b1c.mp3",
+    "Makan": "92cd66355402.mp3",
+    "Tolong": "55beaabc7a04.mp3",
+    "Lapar": "70e674436178.mp3",
+    "Sakit": "ff4d37e9f600.mp3",
+    "Capek": "2e82c6abc0c3.mp3",
+    "Senang": "a9f801779ab1.mp3",
+    "Pulang": "8855c5663653.mp3",
+    "Ibu": "5a4771e7097e.mp3",
+    "Bapak": "a4dc21e63724.mp3",
+    "Mau minum": "0286ca913691.mp3",
+    "Mau makan": "44cbb46a2267.mp3",
+    "Saya lapar": "8e8a7e733b97.mp3",
+    "Saya capek": "fbd74f8faf4b.mp3",
+    "Tolong saya": "05cb007f00d8.mp3",
+    "Sudah makan": "6f430fce9f3b.mp3",
+    "Saya senang": "ec67f8a66e04.mp3",
+    "Ibu datang": "7d26a910e804.mp3",
+    "Ayo pulang": "d4965eaa64c9.mp3",
+    "Selamat pagi": "ba7f52559f04.mp3",
+    "Selamat malam": "910883903468.mp3",
+    "Terima kasih": "cd1f655aa012.mp3",
+    "Saya mau minum air": "051b072cab81.mp3",
+    "Tolong ambilkan air": "24d30c6c9c1e.mp3",
+    "Saya sudah makan": "e596dfe92283.mp3",
+    "Saya ingin istirahat": "77b474effd29.mp3",
+    "Saya mau ke kamar mandi": "1372e6752acf.mp3",
+    "Tolong panggilkan dokter": "2a051535c52f.mp3",
+    "Kepala saya pusing": "390a11e3775d.mp3",
+    "Terima kasih banyak": "d6ec9f6080ff.mp3",
+    "Selamat pagi Ibu": "7d1fac9ef133.mp3",
+    "Saya sayang keluarga": "e25d9621de8a.mp3",
+    "Hari ini cerah": "8103323a3d06.mp3",
+    "Ayo kita jalan": "aa21dc402fdd.mp3",
+    "Apa yang Anda butuhkan sekarang?": "a1d9d1562c64.mp3",
+    "Bagaimana Anda menyapa seseorang?": "1308606612bc.mp3",
+    "Bagaimana perasaan Anda?": "57815f2e0a82.mp3",
+    "Siapa yang Anda sayangi?": "4d9e96019aff.mp3",
+    "Apa rencana Anda hari ini?": "fde7e4d17440.mp3",
+    "Bagaimana perasaan Anda hari ini?": "c41b1337d6cf.mp3"
+  },
+  "syllables": {
+    "a": {
+      "low": "0fda49beeda0.mp3",
+      "high": "5224ae838bd5.mp3"
+    },
+    "am": {
+      "low": "706384824c64.mp3",
+      "high": "c961e048b198.mp3"
+    },
+    "ar": {
+      "low": "a40fb5fd15c5.mp3",
+      "high": "dcd523a8b1b5.mp3"
+    },
+    "ba": {
+      "low": "d5a4b9b34d1b.mp3",
+      "high": "df6905c68e98.mp3"
+    },
+    "bil": {
+      "low": "5a8e46aa7b2a.mp3",
+      "high": "6e7055a98fc8.mp3"
+    },
+    "bu": {
+      "low": "5e0253616e6f.mp3",
+      "high": "cbeaf1b0e3a9.mp3"
+    },
+    "ca": {
+      "low": "1f686724cbbc.mp3",
+      "high": "a46a00fad9e1.mp3"
+    },
+    "ce": {
+      "low": "4251eb9e02ae.mp3",
+      "high": "d6a7249ae449.mp3"
+    },
+    "da": {
+      "low": "695e5ba84082.mp3",
+      "high": "15cd9ee22884.mp3"
+    },
+    "dah": {
+      "low": "1c7d34a78ad7.mp3",
+      "high": "91848a1d9eba.mp3"
+    },
+    "di": {
+      "low": "6edfd47ffa29.mp3",
+      "high": "8af5201d9879.mp3"
+    },
+    "dok": {
+      "low": "a50bccafa1a9.mp3",
+      "high": "1c616915d436.mp3"
+    },
+    "ga": {
+      "low": "1d4c31d83d82.mp3",
+      "high": "79116dcb1187.mp3"
+    },
+    "gi": {
+      "low": "7c60d1658c0d.mp3",
+      "high": "8ca6837b6ae5.mp3"
+    },
+    "gil": {
+      "low": "961087085005.mp3",
+      "high": "d14f915734b0.mp3"
+    },
+    "gin": {
+      "low": "34fb346dbeeb.mp3",
+      "high": "d2f00c081f6d.mp3"
+    },
+    "ha": {
+      "low": "619057b2085f.mp3",
+      "high": "34c304c799a0.mp3"
+    },
+    "hat": {
+      "low": "d56fe7c83011.mp3",
+      "high": "6f5a77148d54.mp3"
+    },
+    "i": {
+      "low": "f6bab3ec01a8.mp3",
+      "high": "c6510e67bf8e.mp3"
+    },
+    "in": {
+      "low": "3f4af9889313.mp3",
+      "high": "d9d282be9297.mp3"
+    },
+    "ir": {
+      "low": "cfadddbc550c.mp3",
+      "high": "725759dd2540.mp3"
+    },
+    "is": {
+      "low": "47449d9a76f6.mp3",
+      "high": "d54dc3b8b555.mp3"
+    },
+    "ja": {
+      "low": "80fc56c47fd8.mp3",
+      "high": "b3fcd4abe31e.mp3"
+    },
+    "ka": {
+      "low": "6fc92f8c65de.mp3",
+      "high": "001132f7f0dd.mp3"
+    },
+    "kan": {
+      "low": "122862b3f80a.mp3",
+      "high": "82984dfed256.mp3"
+    },
+    "ke": {
+      "low": "62e8fe9d33b1.mp3",
+      "high": "d7bcbd7def49.mp3"
+    },
+    "ki": {
+      "low": "735e0bcaffa2.mp3",
+      "high": "9e1e894761fd.mp3"
+    },
+    "kit": {
+      "low": "773ce465da81.mp3",
+      "high": "09e78201f86e.mp3"
+    },
+    "la": {
+      "low": "87c71e63ef05.mp3",
+      "high": "19fcf1a5e71c.mp3"
+    },
+    "lam": {
+      "low": "d25929070ad1.mp3",
+      "high": "df376be4e49e.mp3"
+    },
+    "lan": {
+      "low": "9538d869f0f8.mp3",
+      "high": "abdb6f52f0da.mp3"
+    },
+    "lang": {
+      "low": "794de354b6a5.mp3",
+      "high": "86d229948083.mp3"
+    },
+    "lo": {
+      "low": "0520f9f8fb78.mp3",
+      "high": "72f8ddb89326.mp3"
+    },
+    "long": {
+      "low": "5c7e04b7bfbd.mp3",
+      "high": "da8c839fbc11.mp3"
+    },
+    "lu": {
+      "low": "6c5244072211.mp3",
+      "high": "d7f31f653aa3.mp3"
+    },
+    "ma": {
+      "low": "f47373e28aec.mp3",
+      "high": "808602aad889.mp3"
+    },
+    "man": {
+      "low": "810a73f5afee.mp3",
+      "high": "82500426468e.mp3"
+    },
+    "mar": {
+      "low": "483783d2fa52.mp3",
+      "high": "cd4da4a8dd42.mp3"
+    },
+    "mat": {
+      "low": "f2299c30cfcc.mp3",
+      "high": "8f7b82ed348c.mp3"
+    },
+    "mi": {
+      "low": "e71e51bf3624.mp3",
+      "high": "a65b98e11bfd.mp3"
+    },
+    "nang": {
+      "low": "16e6f0dd474f.mp3",
+      "high": "97047836765e.mp3"
+    },
+    "ni": {
+      "low": "0f08d60009af.mp3",
+      "high": "8bbc243f5110.mp3"
+    },
+    "num": {
+      "low": "246bccbddc5c.mp3",
+      "high": "e3aac5b719aa.mp3"
+    },
+    "nyak": {
+      "low": "3aa4875b14e1.mp3",
+      "high": "8e733120ced2.mp3"
+    },
+    "pa": {
+      "low": "b0c34f3f0a85.mp3",
+      "high": "d2f6d0d6e538.mp3"
+    },
+    "pak": {
+      "low": "450671dc98a5.mp3",
+      "high": "a6a65375b916.mp3"
+    },
+    "pang": {
+      "low": "1d764e19fa91.mp3",
+      "high": "cbecccf6d8bc.mp3"
+    },
+    "par": {
+      "low": "c3f5d030b8bb.mp3",
+      "high": "29ae53d5e4f1.mp3"
+    },
+    "pek": {
+      "low": "b25c4afc7edc.mp3",
+      "high": "920eda417e07.mp3"
+    },
+    "pu": {
+      "low": "f7e5747ac9e9.mp3",
+      "high": "482942be7b94.mp3"
+    },
+    "ra": {
+      "low": "7a449cbc7d9c.mp3",
+      "high": "48ed817542cd.mp3"
+    },
+    "rah": {
+      "low": "92cc96f26585.mp3",
+      "high": "92cd7eda04d4.mp3"
+    },
+    "ri": {
+      "low": "bc8f0ac23ace.mp3",
+      "high": "b24f76bee8c4.mp3"
+    },
+    "sa": {
+      "low": "e984432fe97a.mp3",
+      "high": "243082247aa0.mp3"
+    },
+    "se": {
+      "low": "c7bce65ed149.mp3",
+      "high": "727dd969b942.mp3"
+    },
+    "sih": {
+      "low": "55b773e24b91.mp3",
+      "high": "80622da2135d.mp3"
+    },
+    "sing": {
+      "low": "cfe5a0afb74e.mp3",
+      "high": "767fd14a49d6.mp3"
+    },
+    "su": {
+      "low": "dccfc4e2b462.mp3",
+      "high": "f333041d2f0e.mp3"
+    },
+    "ta": {
+      "low": "44263506f643.mp3",
+      "high": "8239325fe80c.mp3"
+    },
+    "tang": {
+      "low": "168651509153.mp3",
+      "high": "5e3d440cc160.mp3"
+    },
+    "te": {
+      "low": "55ce650d30a5.mp3",
+      "high": "9d90bb7078fe.mp3"
+    },
+    "ter": {
+      "low": "d4ccefb22a10.mp3",
+      "high": "e8d883ddc14c.mp3"
+    },
+    "ti": {
+      "low": "642af8be447e.mp3",
+      "high": "ddb3d07872cc.mp3"
+    },
+    "to": {
+      "low": "7b5c2b549bcb.mp3",
+      "high": "e344c18ebfd5.mp3"
+    },
+    "u": {
+      "low": "9bbf316ed89d.mp3",
+      "high": "c0f25799679a.mp3"
+    },
+    "ya": {
+      "low": "4715763e69c5.mp3",
+      "high": "02b66f79f490.mp3"
+    },
+    "yang": {
+      "low": "e95d1aade58e.mp3",
+      "high": "e9a3b6b1472a.mp3"
+    },
+    "yo": {
+      "low": "76cd1f805ade.mp3",
+      "high": "015bb7098f36.mp3"
+    }
+  }
+}
